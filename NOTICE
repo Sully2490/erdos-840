@@ -1,5 +1,5 @@
 Erdős Problem #840 (quasi-Sidon sets)
-Copyright 2026 Sully2490
+Copyright 2026 Sean Edward Sullivan (GitHub: Sully2490)
 
 This repository is licensed under the Apache License, Version 2.0.
 See the file LICENSE.
@@ -14,24 +14,38 @@ Thomas Bloom's catalogue at https://www.erdosproblems.com/840.
 
 The upper bound c <= (1/4 + 1/(pi+2)^2)^(-1/2) = 1.8639... is due to
 Oleg Pikhurko, "Dense edge-magic graphs and thin additive bases",
-Discrete Math. 306 (2006), 2097-2107 (arXiv:math/0309029), proved there by
-Moser's Fourier/generating-function method. The lower bound 2/sqrt(3) is due
-to Erdős (1981) and Erdős-Freud (1991).
+Discrete Math. 306 (2006), 2097-2107 (arXiv:math/0309029, v1 2003),
+Theorem 3 (journal p. 2099), derived from Theorem 2 (p. 2098), which is proved
+via Theorem 8 in Section 4 (p. 2101) by a modification of Moser's
+Fourier/generating-function method. The lower bound 2/sqrt(3) is due to
+Erdős (1981) and Erdős-Freud, "On sums of a Sidon-sequence", J. Number Theory
+38 (1991), 196-205.
 
-The autoconvolution constant that motivated the finite binning argument
-(Sidon autocorrelation constant) has been studied by, among others:
+The finite binning certificate in lean/AutoconvolutionUpper.lean adapts to
+quasi-Sidon sets the relaxation of A. Cloninger and S. Steinerberger, "On
+suprema of autoconvolutions with an application to Sidon sets", Proc. Amer.
+Math. Soc. 145 (2017), 3191-3200 (arXiv:1403.7988): bin masses, windows of
+bin-sums, the pigeonhole bound, and a computer search over bin masses
+(their Sections 1-2 and Lemma 3). No originality is claimed for this scheme.
+The autoconvolution (Sidon autocorrelation) constant has also been studied by,
+among others:
   * J. Cilleruelo, I. Ruzsa, C. Trujillo, "Upper and lower bounds for finite
-    B_h[g] sequences", J. Number Theory (2002) (lower bound
-    1 + 4/(pi+2)^2 = 1.1513..., as listed in the Cloninger-Steinerberger
-    table of known bounds);
+    B_h[g] sequences", J. Number Theory 97 (2002), 26-34 (lower bound 1.151,
+    as listed in the Cloninger-Steinerberger table of known bounds; this is
+    numerically equal to 1 + 4/(pi+2)^2 = 1.1513...; CRT's text was not
+    read directly);
   * M. Matolcsi and C. Vinuesa, "Improved bounds on the supremum of
     autoconvolutions", J. Math. Anal. Appl. 372 (2010), 439-447
-    (arXiv:0907.1379; 1.2748 <= C <= 1.5098);
-  * A. Cloninger and S. Steinerberger, "On suprema of autoconvolutions with
-    an application to Sidon sets", Proc. Amer. Math. Soc. 145 (2017)
-    (arXiv:1403.7988; lower bound 1.28);
-  * E. P. White (Ethan Patrick White), the L^2 autoconvolution constant,
-    arXiv:2210.16437 (2022).
+    (arXiv:0907.1379; Theorem 3.2: 1.2748 <= C; upper bound 1.5098);
+  * A. Cloninger and S. Steinerberger (above; lower bound 1.28);
+  * P. Ivanisvili and X. Xie, "Grokability in five inequalities",
+    arXiv:2605.05193 (2026), Theorem 5 (lower bound 1.2802, a refinement of
+    Cloninger-Steinerberger's error term);
+  * E. P. White (Ethan Patrick White), "An almost-tight L^2 autoconvolution
+    inequality", arXiv:2210.16437 (2022), published as "An optimal L^2
+    autoconvolution inequality", Canad. Math. Bull. (2023). This concerns
+    the L^2 constant, not the L^infinity constant, and gives no improvement
+    for quasi-Sidon sets.
 The Lean theorem in this repository does NOT use any of these constants: it
 proves a self-contained finite (6-bin) version and obtains c <= sqrt(100/29).
 The values above are quoted from the cited sources as background only.
@@ -52,3 +66,25 @@ Numerical cross-checks use the OEIS sequences
   * A003022 (optimal Golomb ruler lengths),
 and the solvers OR-Tools CP-SAT, SciPy/HiGHS, and Bose-Chowla Sidon sets
 (R. C. Bose and S. Chowla, 1962).
+
+Authorship and AI-assistance disclosure
+---------------------------------------
+
+Author and responsible maintainer: Sean Edward Sullivan (GitHub: Sully2490),
+sole author of this repository. AI tools are not authors of this work.
+
+AI assistance: AI tools (large-language-model research and coding
+assistants, used in an agent workflow) assisted with literature search,
+drafting of the Lean 4 proofs and of the Python/C++ computation scripts,
+generation of the branch-and-bound certificate pipeline, and drafting of
+this documentation. Sean Edward Sullivan directed the work, reviewed and
+approved the published content, and takes responsibility for it. No
+independent expert review of the mathematics has been performed.
+
+Verification: every Lean theorem listed in README.md was checked by the Lean
+kernel (Lean v4.35.0-rc2 with Mathlib 0653561, and Lean v4.33.1) with 0
+`sorry`, no new axioms, no `native_decide`/`bv_decide`, and `#print axioms`
+reporting only the standard axioms propext, Classical.choice and Quot.sound
+(see logs/). Kernel checking verifies the formal statements; their fidelity
+to the informal mathematics and the literature claims are documented, with
+caveats, in README.md and REPORT.md.

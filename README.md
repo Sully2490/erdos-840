@@ -8,15 +8,15 @@
 
 where \(A+A=\{a+b : a,b\in A\}\) includes the sums \(a+a\). Let \(f(N)\) be the size of the largest quasi-Sidon subset of \(\{1,\dots,N\}\). Erdős and Freud asked for the largest constant \(c\) with \(f(N)\sim c\sqrt N\). In the Lean formulation of Google DeepMind's [`formal-conjectures`](https://github.com/google-deepmind/formal-conjectures) (`Erdos840.erdos_840`), a number \(c\) is a *quasi-Sidon constant* (`IsQuasiSidonConstant c`) if there are sets \(A_N\subseteq[1,N]\) with \(\#A_N\sim c\sqrt N\) and \(\#(A_N+A_N)\sim\binom{\#A_N}{2}\), and the problem asks for the least upper bound of these constants.
 
-**Status.** This problem **remains open.** As of 1 December 2026 it is listed as open on [erdosproblems.com/840](https://www.erdosproblems.com/840) and in `formal-conjectures`. The best bounds known to the author are
+**Status.** This problem **remains open.** As of 1 December 2026 it is listed as open on [erdosproblems.com/840](https://www.erdosproblems.com/840) and in `formal-conjectures`. The bounds discussed here are
 
 \[
 \frac{2}{\sqrt3}=1.1547\ldots \;\le\; c \;\le\; \sqrt{100/29}=1.85695\ldots,
 \]
 
-where the lower bound is the Erdős–Freud construction (assuming a density of primes in the form of the prime number theorem) and the upper bound is the one formalised here. Pikhurko's 2006 upper bound was \(c\le(1/4+1/(\pi+2)^2)^{-1/2}=1.8639\ldots\).
+where the lower bound is the Erdős–Freud construction (assuming a density of primes in the form of the prime number theorem) and the upper bound \(\sqrt{100/29}\) is the one formalised here. The best upper bound *explicitly stated in the literature for quasi-Sidon sets* is Pikhurko's 2006 bound \(c\le(1/4+1/(\pi+2)^2)^{-1/2}=1.8639\ldots\). A stronger bound \(c\lesssim1.768\) *follows* from the published autoconvolution inequality of Cloninger–Steinerberger (\(C\ge1.28\)) through a weak-limit step that is **not formalised here** (see "What is not proved"), so \(\sqrt{100/29}\) is not the best bound implied by known results.
 
-This repository records formally verified Lean 4 theorems, together with the computations behind them. It does **not** claim a solution of Problem #840. The upper bound \(1.857\) is a formally verified statement; it is **not claimed as a research-level improvement** of the literature, because no expert review has yet confirmed that no published argument already gives it (see `REPORT.md`, §5.1).
+This repository records formally verified Lean 4 theorems, together with the computations behind them. It does **not** claim a solution of Problem #840. The upper bound \(1.857\) is a formally verified statement; it is **not claimed as a research-level improvement** of the literature: it beats the explicitly published quasi-Sidon constant \(1.8639\) by an elementary, self-contained, kernel-checked argument, but it is weaker than the \(\approx1.768\) implied by Cloninger–Steinerberger's autoconvolution bound (see `REPORT.md`, §5.1).
 
 ## Formal results (Lean 4)
 
@@ -50,7 +50,7 @@ Details, commands, and timings are in [`REPORT.md`](REPORT.md). Checksums of all
 
 - The value of the constant: only \(2/\sqrt3\le c\le\sqrt{100/29}\) is known to the author.
 - A published autoconvolution bound (Cloninger–Steinerberger, \(C\ge1.28\)) would, through a weak-limit argument, suggest \(c\le1.768\). That argument is **not formalised** and has not been independently checked.
-- The literature checks behind the novelty statement are search- and abstract-based, not a full-text audit.
+- Literature audit: the full texts of Pikhurko (2006, journal and arXiv versions), Matolcsi–Vinuesa (2010), Cloninger–Steinerberger (2017), White (arXiv:2210.16437) and Ivanisvili–Xie (arXiv:2605.05193) were read and searched; none mentions quasi-Sidon sets apart from Pikhurko. Cilleruelo–Ruzsa–Trujillo (2002), Erdős–Freud (1991) and Erdős (1981) were **not** read directly (secondary statements only), and citation-index searches are incomplete, so "not found" means not found, not "does not exist".
 
 ## Reproduction
 
@@ -106,11 +106,15 @@ Full bibliographic details are in `NOTICE` and `REPORT.md`. In brief:
 
 - Paul Erdős and Rina Freud (1991), for the problem and the lower-bound construction \(B\cup(N-B)\), giving \(2/\sqrt3\); and Thomas Bloom, [erdosproblems.com/840](https://www.erdosproblems.com/840).
 - Oleg Pikhurko, "Dense edge-magic graphs and thin additive bases", *Discrete Math.* 306 (2006), the previous upper bound \(1.8639\).
-- J. Cilleruelo, I. Ruzsa and C. Trujillo; M. Matolcsi and C. Vinuesa (2010); A. Cloninger and S. Steinerberger (2017); and Ethan Patrick White (2022, arXiv:2210.16437), for the autoconvolution constants that frame the binning argument.
+- A. Cloninger and S. Steinerberger (2017), whose bin-mass / window / pigeonhole relaxation with a computer search over bin masses is the scheme that the finite certificate here adapts to quasi-Sidon sets (no originality is claimed for the scheme); J. Cilleruelo, I. Ruzsa and C. Trujillo (2002); M. Matolcsi and C. Vinuesa (2010); and Ethan Patrick White ("An almost-tight L² autoconvolution inequality", arXiv:2210.16437, 2022), for the autoconvolution constants.
 - Google DeepMind, [formal-conjectures](https://github.com/google-deepmind/formal-conjectures) (Apache-2.0), for the Lean statements.
 - The Mathlib4 community (Apache-2.0).
 - OEIS contributors to [A143824](https://oeis.org/A143824) and [A003022](https://oeis.org/A003022).
 - OR-Tools CP-SAT, SciPy/HiGHS, and Bose–Chowla Sidon sets, for the computations.
+
+## Authorship and AI assistance
+
+Sean Edward Sullivan ([Sully2490](https://github.com/Sully2490)) is the sole author and responsible maintainer. AI tools (large-language-model research and coding assistants) assisted with literature search, drafting of the Lean proofs and scripts, and drafting of this documentation; they are not authors. All Lean results above are kernel-checked with 0 `sorry` and standard axioms only. No independent expert review of the mathematics has been performed. The full disclosure is in `NOTICE`.
 
 ## License
 
