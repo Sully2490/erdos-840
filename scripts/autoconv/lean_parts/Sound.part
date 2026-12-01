@@ -1,0 +1,321 @@
+
+/-! ### Soundness of the checker -/
+
+theorem lower_bound_real (M : ℕ) (B : ℕ → ℝ) (hB : ∀ s, 0 ≤ B s) (L U x : ℕ → ℝ) (Dr μ : ℝ)
+    (hl : ∀ j < M, L j ≤ x j) (hu : ∀ j < M, x j ≤ U j) (hs : ∑ j ∈ range M, x j = Dr) :
+    μ * Dr + ∑ j ∈ range M, min ((2 * (∑ i ∈ range M, B (i + j) * L i) - μ) * L j)
+        ((2 * (∑ i ∈ range M, B (i + j) * L i) - μ) * U j)
+      - ∑ i ∈ range M, ∑ j ∈ range M, B (i + j) * L i * L j
+    ≤ ∑ i ∈ range M, ∑ j ∈ range M, B (i + j) * x i * x j := by
+  set g : ℕ → ℝ := fun j => ∑ i ∈ range M, B (i + j) * L i with hg
+  have h1 : ∑ i ∈ range M, ∑ j ∈ range M, B (i + j) * (L i * x j + L j * x i - L i * L j)
+      ≤ ∑ i ∈ range M, ∑ j ∈ range M, B (i + j) * x i * x j := by
+    apply Finset.sum_le_sum; intro i hi
+    apply Finset.sum_le_sum; intro j hj
+    have hi' := Finset.mem_range.1 hi
+    have hj' := Finset.mem_range.1 hj
+    have := mul_nonneg (sub_nonneg.2 (hl i hi')) (sub_nonneg.2 (hl j hj'))
+    have h2 : L i * x j + L j * x i - L i * L j ≤ x i * x j := by nlinarith
+    calc B (i + j) * (L i * x j + L j * x i - L i * L j) ≤ B (i + j) * (x i * x j) :=
+          mul_le_mul_of_nonneg_left h2 (hB _)
+      _ = B (i + j) * x i * x j := by ring
+  have e1 : ∑ i ∈ range M, ∑ j ∈ range M, B (i + j) * (L i * x j) = ∑ j ∈ range M, g j * x j := by
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [hg]; simp only [Finset.sum_mul]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    ring
+  have e2 : ∑ i ∈ range M, ∑ j ∈ range M, B (i + j) * (L j * x i) = ∑ i ∈ range M, g i * x i := by
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [hg]; simp only [Finset.sum_mul]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [add_comm i j]; ring
+  have e3 : ∑ i ∈ range M, ∑ j ∈ range M, B (i + j) * (L i * x j + L j * x i - L i * L j)
+      = (∑ i ∈ range M, ∑ j ∈ range M, B (i + j) * (L i * x j))
+        + (∑ i ∈ range M, ∑ j ∈ range M, B (i + j) * (L j * x i))
+        - ∑ i ∈ range M, ∑ j ∈ range M, B (i + j) * L i * L j := by
+    rw [← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    ring
+  have h3 : ∀ j ∈ range M, min ((2 * g j - μ) * L j) ((2 * g j - μ) * U j) + μ * x j ≤ 2 * (g j * x j) := by
+    intro j hj
+    have hj' := Finset.mem_range.1 hj
+    have hlj := hl j hj'; have huj := hu j hj'
+    rcases le_total 0 (2 * g j - μ) with hc | hc
+    · have : (2 * g j - μ) * L j ≤ (2 * g j - μ) * x j := mul_le_mul_of_nonneg_left hlj hc
+      have := min_le_left ((2 * g j - μ) * L j) ((2 * g j - μ) * U j)
+      nlinarith
+    · have : (2 * g j - μ) * U j ≤ (2 * g j - μ) * x j := mul_le_mul_of_nonpos_left huj hc
+      have := min_le_right ((2 * g j - μ) * L j) ((2 * g j - μ) * U j)
+      nlinarith
+  have h4 : ∑ j ∈ range M, min ((2 * g j - μ) * L j) ((2 * g j - μ) * U j) + μ * Dr
+      ≤ 2 * ∑ j ∈ range M, g j * x j := by
+    have := Finset.sum_le_sum h3
+    rw [Finset.sum_add_distrib, ← Finset.mul_sum, hs, ← Finset.mul_sum] at this
+    exact this
+  have : ∑ j ∈ range M, g j * x j + ∑ i ∈ range M, g i * x i
+      = 2 * ∑ j ∈ range M, g j * x j := by ring
+  rw [e3, e1, e2, this] at h1
+  simp only [hg] at h4 ⊢
+  linarith
+
+theorem agg_Bf (M : ℕ) (lam : List (ℕ × ℕ × ℕ)) (a : ℕ → ℝ) :
+    ∑ i ∈ range M, ∑ j ∈ range M, (Bf M lam (i + j) : ℝ) * a i * a j
+      = (lam.map fun t => ((M : ℝ) * (t.2.2 : ℝ)) * winSum M t.1 t.2.1 a).sum := by
+  induction lam with
+  | nil => simp [Bf]
+  | cons t lam ih =>
+    have hB : ∀ s, (Bf M (t :: lam) s : ℝ) =
+        (M : ℝ) * t.2.2 * (if t.1 ≤ s ∧ s < t.1 + t.2.1 then 1 else 0) + (Bf M lam s : ℝ) := by
+      intro s
+      simp only [Bf, List.map_cons, List.sum_cons]
+      push_cast
+      split_ifs <;> simp
+    have part1 : ∑ i ∈ range M, ∑ j ∈ range M,
+        ((M : ℝ) * t.2.2 * (if t.1 ≤ i + j ∧ i + j < t.1 + t.2.1 then 1 else 0)) * a i * a j
+        = ((M : ℝ) * t.2.2) * winSum M t.1 t.2.1 a := by
+      unfold winSum
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun j _ => ?_
+      split_ifs <;> ring
+    simp only [hB, add_mul, Finset.sum_add_distrib]
+    rw [part1, ih]
+    simp only [List.map_cons, List.sum_cons]
+
+theorem cast_LamSum (lam : List (ℕ × ℕ × ℕ)) :
+    ((LamSum lam : ℤ) : ℝ) = (lam.map fun t => (t.2.2 : ℝ) * ((t.2.1 : ℝ) + 1)).sum := by
+  induction lam with
+  | nil => simp [LamSum]
+  | cons t lam ih =>
+    simp only [LamSum, List.map_cons, List.sum_cons] at ih ⊢
+    rw [Int.cast_add, ih]
+    push_cast
+    ring
+
+theorem list_sum_lt {α : Type*} (l : List α) (f g : α → ℝ) (hne : l ≠ [])
+    (h : ∀ t ∈ l, f t < g t) : (l.map f).sum < (l.map g).sum := by
+  induction l with
+  | nil => exact absurd rfl hne
+  | cons t l ih =>
+    simp only [List.map_cons, List.sum_cons]
+    by_cases hl : l = []
+    · subst hl; simp; exact h t (by simp)
+    · have := ih hl (fun u hu => h u (List.mem_cons_of_mem _ hu))
+      have := h t (by simp)
+      linarith
+
+/-- the goal predicate for a vector `a` -/
+def Goal (M : ℕ) (p q : ℤ) (a : ℕ → ℝ) : Prop :=
+  ∃ s W : ℕ, ((p : ℝ) / q) * ((W : ℝ) + 1) ≤ M * winSum M s W a
+
+def InBox (M : ℕ) (D : ℤ) (L U : ℕ → ℤ) (a : ℕ → ℝ) : Prop :=
+  ∀ j < M, (L j : ℝ) ≤ D * a j ∧ (D : ℝ) * a j ≤ U j
+
+theorem getD_set (l : List ℤ) (i j : ℕ) (m : ℤ) (hi : i < l.length) :
+    (l.set i m).getD j 0 = if j = i then m else l.getD j 0 := by
+  by_cases hji : j = i
+  · subst hji; simp [List.getD_eq_getElem?_getD, hi]
+  · simp [List.getD_eq_getElem?_getD, List.getElem?_set, hji, Ne.symm hji]
+
+theorem leaf_sound {M : ℕ} {D p q : ℤ} (hD : 0 < D) (hq : 0 < q) {L U : ℕ → ℤ}
+    {lam : List (ℕ × ℕ × ℕ)} {j0 : ℕ} (hok : leafOK M D p q L U j0 lam = true) (a : ℕ → ℝ)
+    (hsum : ∑ j ∈ range M, a j = 1) (hbox : InBox M D L U a) : Goal M p q a := by
+  unfold leafOK at hok
+  simp only [Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true] at hok
+  obtain ⟨⟨hne, hpos⟩, hj0⟩ := hok
+  set mu : ℤ := 2 * Gf M lam L j0 with hmu
+  have hDr : (0 : ℝ) < D := by exact_mod_cast hD
+  have hqr : (0 : ℝ) < q := by exact_mod_cast hq
+  -- scaled vector x = D a
+  have hlow := lower_bound_real M (fun s => (Bf M lam s : ℝ))
+    (fun s => by
+      have : 0 ≤ Bf M lam s := by
+        unfold Bf
+        apply List.sum_nonneg
+        intro x hx
+        obtain ⟨t, ht, rfl⟩ := List.mem_map.1 hx
+        have := hpos t ht
+        split_ifs
+        · have : (0 : ℤ) ≤ (M : ℤ) * t.2.2 := by positivity
+          simpa using this
+        · simp
+      exact_mod_cast this)
+    (fun j => (L j : ℝ)) (fun j => (U j : ℝ)) (fun j => (D : ℝ) * a j) (D : ℝ) (mu : ℝ)
+    (fun j hj => (hbox j hj).1) (fun j hj => (hbox j hj).2)
+    (by rw [← Finset.mul_sum, hsum, mul_one])
+  have hcast : ((rhsF M lam L U D mu : ℤ) : ℝ) =
+      (mu : ℝ) * D + ∑ j ∈ range M, min ((2 * (∑ i ∈ range M, (Bf M lam (i + j) : ℝ) * L i) - mu) * L j)
+        ((2 * (∑ i ∈ range M, (Bf M lam (i + j) : ℝ) * L i) - mu) * U j)
+      - ∑ i ∈ range M, ∑ j ∈ range M, (Bf M lam (i + j) : ℝ) * L i * L j := by
+    simp only [rhsF, Gf, Kf]
+    push_cast
+    rfl
+  have hj0R : (p : ℝ) * (LamSum lam : ℝ) * D * D ≤ q * (rhsF M lam L U D mu : ℝ) := by
+    have : ((p * LamSum lam * D * D : ℤ) : ℝ) ≤ ((q * rhsF M lam L U D mu : ℤ) : ℝ) := by
+      exact_mod_cast hj0
+    push_cast at this
+    exact this
+  -- T' = D² T
+  have hT : ∑ i ∈ range M, ∑ j ∈ range M, (Bf M lam (i + j) : ℝ) * ((D : ℝ) * a i) * ((D : ℝ) * a j)
+      = (D : ℝ) ^ 2 * (lam.map fun t => ((M : ℝ) * (t.2.2 : ℝ)) * winSum M t.1 t.2.1 a).sum := by
+    rw [← agg_Bf, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    ring
+  rw [← hcast] at hlow
+  have hfin : (p : ℝ) * (LamSum lam : ℝ) ≤ q *
+      (lam.map fun t => ((M : ℝ) * (t.2.2 : ℝ)) * winSum M t.1 t.2.1 a).sum := by
+    have h1 : (p : ℝ) * (LamSum lam : ℝ) * D * D ≤ q * ((D : ℝ) ^ 2 *
+        (lam.map fun t => ((M : ℝ) * (t.2.2 : ℝ)) * winSum M t.1 t.2.1 a).sum) := by
+      refine hj0R.trans ?_
+      apply mul_le_mul_of_nonneg_left _ hqr.le
+      rw [← hT]; exact hlow
+    have hD2 : (0 : ℝ) < (D : ℝ) * D := by positivity
+    have : ((p : ℝ) * (LamSum lam : ℝ)) * ((D : ℝ) * D) ≤
+        (q * (lam.map fun t => ((M : ℝ) * (t.2.2 : ℝ)) * winSum M t.1 t.2.1 a).sum) * ((D : ℝ) * D) := by
+      nlinarith
+    exact le_of_mul_le_mul_right this hD2
+  by_contra hcon
+  have hall : ∀ t ∈ lam, ((M : ℝ) * (t.2.2 : ℝ)) * winSum M t.1 t.2.1 a <
+      ((p : ℝ) / q) * ((t.2.2 : ℝ) * ((t.2.1 : ℝ) + 1)) := by
+    intro t ht
+    have hlt : (M : ℝ) * winSum M t.1 t.2.1 a < ((p : ℝ) / q) * ((t.2.1 : ℝ) + 1) := by
+      by_contra h
+      exact hcon ⟨t.1, t.2.1, not_lt.1 h⟩
+    have hw : (0 : ℝ) < (t.2.2 : ℝ) := by exact_mod_cast hpos t ht
+    calc ((M : ℝ) * (t.2.2 : ℝ)) * winSum M t.1 t.2.1 a
+        = (t.2.2 : ℝ) * ((M : ℝ) * winSum M t.1 t.2.1 a) := by ring
+      _ < (t.2.2 : ℝ) * (((p : ℝ) / q) * ((t.2.1 : ℝ) + 1)) := mul_lt_mul_of_pos_left hlt hw
+      _ = ((p : ℝ) / q) * ((t.2.2 : ℝ) * ((t.2.1 : ℝ) + 1)) := by ring
+  have hsl := list_sum_lt lam _ _ hne hall
+  have hconst : (lam.map fun t => ((p : ℝ) / q) * ((t.2.2 : ℝ) * ((t.2.1 : ℝ) + 1))).sum
+      = ((p : ℝ) / q) * (LamSum lam : ℝ) := by
+    rw [cast_LamSum, List.sum_map_mul_left]
+  rw [hconst] at hsl
+  have : ((p : ℝ) / q) * (LamSum lam : ℝ) ≤
+      (lam.map fun t => ((M : ℝ) * (t.2.2 : ℝ)) * winSum M t.1 t.2.1 a).sum := by
+    rw [div_mul_eq_mul_div, div_le_iff₀ hqr]; linarith
+  linarith
+
+theorem chk_sound {M : ℕ} {D p q : ℤ} (hD : 0 < D) (hq : 0 < q) (refs : List (List ℤ × List ℤ))
+    (hrefs : ∀ (idx : ℕ) (Ll Ul : List ℤ), refs[idx]? = some (Ll, Ul) → ∀ a : ℕ → ℝ, ∑ j ∈ range M, a j = 1 →
+      InBox M D (fun j => Ll.getD j 0) (fun j => Ul.getD j 0) a → Goal M p q a) :
+    ∀ (n : ℕ) (L U : List ℤ) (toks rest : List ℕ), L.length = M → U.length = M →
+      chk M D p q refs n L U toks = some rest →
+      ∀ a : ℕ → ℝ, ∑ j ∈ range M, a j = 1 →
+        InBox M D (fun j => L.getD j 0) (fun j => U.getD j 0) a → Goal M p q a := by
+  intro n
+  induction n with
+  | zero => intro L U toks rest _ _ h; simp [chk] at h
+  | succ n ih =>
+    intro L U toks rest hL hU h a hsum hbox
+    match toks, h with
+    | [], h => simp [chk] at h
+    | 0 :: r, h =>
+      simp only [chk] at h
+      by_cases hc : (decide (D < ∑ j ∈ range M, L.getD j 0) ||
+          decide ((∑ j ∈ range M, U.getD j 0) < D)) = true
+      · exfalso
+        simp only [Bool.or_eq_true, decide_eq_true_eq] at hc
+        have hDr : (0 : ℝ) < D := by exact_mod_cast hD
+        rcases hc with hc | hc
+        · have h1 : ((∑ j ∈ range M, L.getD j 0 : ℤ) : ℝ) ≤ ∑ j ∈ range M, (D : ℝ) * a j := by
+            push_cast
+            exact Finset.sum_le_sum fun j hj => (hbox j (Finset.mem_range.1 hj)).1
+          have h2 : (D : ℝ) < ((∑ j ∈ range M, L.getD j 0 : ℤ) : ℝ) := by exact_mod_cast hc
+          rw [← Finset.mul_sum, hsum, mul_one] at h1
+          linarith
+        · have h1 : ∑ j ∈ range M, (D : ℝ) * a j ≤ ((∑ j ∈ range M, U.getD j 0 : ℤ) : ℝ) := by
+            push_cast
+            exact Finset.sum_le_sum fun j hj => (hbox j (Finset.mem_range.1 hj)).2
+          have h2 : ((∑ j ∈ range M, U.getD j 0 : ℤ) : ℝ) < (D : ℝ) := by exact_mod_cast hc
+          rw [← Finset.mul_sum, hsum, mul_one] at h1
+          linarith
+      · simp only [hc, if_false, reduceCtorEq] at h
+    | 1 :: j0 :: k :: r, h =>
+      simp only [chk] at h
+      by_cases hc : leafOK M D p q (fun i => L.getD i 0) (fun i => U.getD i 0) j0 (decodeLam k r).1 = true
+      · exact leaf_sound hD hq hc a hsum hbox
+      · simp only [hc, if_false, reduceCtorEq] at h
+    | 2 :: idx :: r, h =>
+      simp only [chk] at h
+      by_cases hc : refs[idx]? = some (L, U)
+      · exact hrefs idx L U hc a hsum hbox
+      · simp only [decide_eq_true_eq, hc, if_false, reduceCtorEq] at h
+    | (i + 3) :: r, h =>
+      simp only [chk] at h
+      by_cases hi : i < M
+      · simp only [hi, decide_true, if_true] at h
+        set m := (L.getD i 0 + U.getD i 0) / 2 with hm
+        cases h1 : chk M D p q refs n L (U.set i m) r with
+        | none => rw [h1] at h; simp at h
+        | some r' =>
+          rw [h1] at h
+          simp only at h
+          have hDr : (0 : ℝ) < D := by exact_mod_cast hD
+          rcases le_total ((D : ℝ) * a i) (m : ℝ) with hle | hle
+          · refine ih L (U.set i m) r r' hL (by simp [hU]) h1 a hsum ?_
+            intro j hj
+            simp only [getD_set U i j m (by omega)]
+            by_cases hji : j = i
+            · subst hji; simp only [if_true]; exact ⟨(hbox j hj).1, hle⟩
+            · simp only [hji, if_false]; exact hbox j hj
+          · refine ih (L.set i m) U r' rest (by simp [hL]) hU h a hsum ?_
+            intro j hj
+            simp only [getD_set L i j m (by omega)]
+            by_cases hji : j = i
+            · subst hji; simp only [if_true]; exact ⟨hle, (hbox j hj).2⟩
+            · simp only [hji, if_false]; exact hbox j hj
+      · simp [hi] at h
+    | [1], h => simp [chk] at h
+    | [1, _], h => simp [chk] at h
+    | [2], h => simp [chk] at h
+
+theorem cert_of_forest {M : ℕ} {D p q : ℤ} (hD : 0 < D) (hq : 0 < q)
+    (tab : List (List ℤ × List ℤ × List ℕ)) (hsub : ∀ x ∈ tab, subCheck M D p q x = true)
+    (toks : List ℕ)
+    (h : chk M D p q (tab.map fun x => (x.1, x.2.1)) 64 (List.replicate M 0)
+      (List.replicate M D) toks = some []) :
+    Cert M ((p : ℝ) / q) := by
+  intro a ha hsum
+  have hDr : (0 : ℝ) < D := by exact_mod_cast hD
+  have hrefs : ∀ (idx : ℕ) (Ll Ul : List ℤ), (tab.map fun x => (x.1, x.2.1))[idx]? = some (Ll, Ul) →
+      ∀ a : ℕ → ℝ, ∑ j ∈ range M, a j = 1 →
+      InBox M D (fun j => Ll.getD j 0) (fun j => Ul.getD j 0) a → Goal M p q a := by
+    intro idx Ll Ul hidx a' hs' hb'
+    rw [List.getElem?_map] at hidx
+    cases hx : tab[idx]? with
+    | none => rw [hx] at hidx; simp at hidx
+    | some x =>
+      rw [hx] at hidx
+      simp only [Option.map_some, Option.some.injEq, Prod.mk.injEq] at hidx
+      obtain ⟨h1, h2⟩ := hidx
+      have hxmem : x ∈ tab := List.mem_of_getElem? hx
+      have hs := hsub x hxmem
+      unfold subCheck at hs
+      simp only [Bool.and_eq_true, decide_eq_true_eq] at hs
+      obtain ⟨⟨hl1, hl2⟩, hs2⟩ := hs
+      subst h1; subst h2
+      exact chk_sound hD hq [] (by intro idx Ll Ul h; simp at h) _ x.1 x.2.1 x.2.2 [] hl1 hl2 hs2 a'
+        hs' hb'
+  refine chk_sound hD hq _ hrefs _ (List.replicate M 0) (List.replicate M D) toks [] (by simp)
+    (by simp) h a hsum ?_
+  intro j hj
+  have hle : a j ≤ 1 := by
+    rw [← hsum]
+    exact Finset.single_le_sum (f := a) (fun i _ => ha i) (Finset.mem_range.2 hj)
+  have e1 : (List.replicate M (0 : ℤ)).getD j 0 = 0 := by
+    simp [List.getD_eq_getElem?_getD, hj]
+  have e2 : (List.replicate M D).getD j 0 = D := by
+    simp [List.getD_eq_getElem?_getD, hj]
+  simp only [e1, e2]
+  constructor
+  · have := mul_nonneg hDr.le (ha j); simpa using this
+  · have := mul_le_mul_of_nonneg_left hle hDr.le; simpa using this
+
+end Erdos840AC

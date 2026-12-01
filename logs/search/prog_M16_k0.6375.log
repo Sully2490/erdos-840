@@ -1,0 +1,12 @@
+  progress: nodes=22848 leaves=11421 certified_root_box_fraction=0.999992 maxdepth=89 t=120s
+  progress: nodes=35565 leaves=17779 certified_root_box_fraction=0.999992 maxdepth=89 t=244s
+  progress: nodes=35572 leaves=17783 certified_root_box_fraction=0.999992 maxdepth=89 t=447s
+  progress: nodes=52442 leaves=26217 certified_root_box_fraction=0.999992 maxdepth=89 t=567s
+  progress: nodes=77220 leaves=38606 certified_root_box_fraction=0.999992 maxdepth=94 t=687s
+  progress: nodes=100961 leaves=50476 certified_root_box_fraction=0.999992 maxdepth=94 t=807s
+  progress: nodes=125300 leaves=62645 certified_root_box_fraction=0.999992 maxdepth=94 t=927s
+  progress: nodes=149788 leaves=74890 certified_root_box_fraction=0.999992 maxdepth=94 t=1047s
+  progress: nodes=173799 leaves=86895 certified_root_box_fraction=0.999992 maxdepth=94 t=1167s
+  progress: nodes=193071 leaves=96530 certified_root_box_fraction=0.999992 maxdepth=95 t=1287s
+  progress: nodes=206672 leaves=103332 certified_root_box_fraction=0.999992 maxdepth=95 t=1407s
+  progress: nodes=230339 leaves=115165 certified_root_box_fraction=0.999992 maxdepth=95 t=1527s

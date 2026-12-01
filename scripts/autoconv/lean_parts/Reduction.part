@@ -1,0 +1,117 @@
+
+/-! ### The target predicate (verbatim from `840.lean`) -/
+
+def IsQuasiSidonConstant (c : ℝ) : Prop :=
+  ∃ A : ℕ → Finset ℕ, (∀ N, A N ⊆ Finset.Icc 1 N) ∧
+    (fun N ↦ (#(A N) : ℝ)) ~[atTop] (fun N ↦ c * Real.sqrt N) ∧
+    (fun N ↦ (#(A N + A N) : ℝ)) ~[atTop] (fun N ↦ ((#(A N)).choose 2 : ℝ))
+
+theorem card_add_self_le (A : Finset ℕ) : #(A + A) ≤ (#A + 1).choose 2 := by
+  have hsub : A + A ⊆ A.sym2.image (Sym2.lift ⟨fun a b : ℕ => a + b, fun a b => add_comm a b⟩) := by
+    intro s hs
+    obtain ⟨a, ha, b, hb, rfl⟩ := Finset.mem_add.1 hs
+    exact Finset.mem_image.2 ⟨s(a, b), Finset.mk_mem_sym2_iff.2 ⟨ha, hb⟩, by simp⟩
+  calc #(A + A) ≤ #(A.sym2.image _) := Finset.card_le_card hsub
+    _ ≤ #A.sym2 := Finset.card_image_le
+    _ = (#A + 1).choose 2 := Finset.card_sym2 A
+
+/-- real-valued window sum of a bin-mass vector. -/
+noncomputable def winSum (M s W : ℕ) (n : ℕ → ℝ) : ℝ :=
+  ∑ i ∈ range M, ∑ j ∈ range M, if s ≤ i + j ∧ i + j < s + W then n i * n j else 0
+
+/-- **Finite certificate** `Cert M κ`: for every probability vector `a` on `M` bins there is a window of
+`W` consecutive bin-sums (`s ≤ i+j < s+W`) with `κ (W+1) ≤ M · Σ_{window} a_i a_j`. -/
+def Cert (M : ℕ) (κ : ℝ) : Prop :=
+  ∀ a : ℕ → ℝ, (∀ i, 0 ≤ a i) → ∑ i ∈ range M, a i = 1 →
+    ∃ s W : ℕ, κ * ((W : ℝ) + 1) ≤ M * winSum M s W a
+
+theorem winSum_smul (M s W : ℕ) (n : ℕ → ℝ) (t : ℝ) :
+    winSum M s W (fun i => t * n i) = t ^ 2 * winSum M s W n := by
+  unfold winSum
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  split_ifs <;> ring
+
+theorem ev_ineq {A : Finset ℕ} {N M : ℕ} (hM : 0 < M) (hN : 0 < N) (κ : ℝ) (hκ : 0 < κ)
+    (hC : Cert M κ) (hA : ∀ x ∈ A, 1 ≤ x ∧ x ≤ N) (hk : 0 < #A) :
+    κ * (#A : ℝ) ^ 2 ≤ 2 * N + 2 * M + M * ((#A : ℝ) ^ 2 + #A - 2 * #(A + A)) := by
+  obtain ⟨h, hh⟩ : ∃ h, h = (N + M - 1) / M := ⟨_, rfl⟩
+  have h1 := Nat.div_add_mod (N + M - 1) M
+  have h2 := Nat.mod_lt (N + M - 1) hM
+  rw [← hh] at h1
+  have hpos : 0 < h := by
+    rw [hh]; apply Nat.div_pos <;> omega
+  have hNle : N ≤ M * h := by omega
+  have hMh : M * h ≤ N + M - 1 := by omega
+  have hb : ∀ x ∈ A, (x - 1) / h < M := by
+    intro x hx
+    obtain ⟨u1, u2⟩ := hA x hx
+    rw [Nat.div_lt_iff_lt_mul hpos]
+    have : x - 1 < N := by omega
+    nlinarith
+  have hsumbin : ∑ i ∈ range M, binCount A h i = #A := by
+    have := sum_bins A h M (fun _ => 1) hb
+    simpa using this.symm
+  set k : ℝ := (#A : ℝ) with hkdef
+  have hkpos : 0 < k := by rw [hkdef]; exact_mod_cast hk
+  obtain ⟨s, W, hsW⟩ := hC (fun i => (binCount A h i : ℝ) / k) (fun i => by positivity) (by
+    rw [← Finset.sum_div, ← Nat.cast_sum, hsumbin]; exact div_self hkpos.ne')
+  have hws : winSum M s W (fun i => (binCount A h i : ℝ) / k) =
+      (1 / k) ^ 2 * winSum M s W (fun i => (binCount A h i : ℝ)) := by
+    rw [← winSum_smul]; congr 1; funext i; ring
+  have hcount := pairs_le A N M h hpos hA hNle s W
+  have hcountR : winSum M s W (fun i => (binCount A h i : ℝ)) + 2 * (#(A + A) : ℝ)
+      ≤ 2 * (((W : ℝ) + 1) * h) + k * k + k := by
+    have h3 : (((∑ i ∈ range M, ∑ j ∈ range M,
+        if s ≤ i + j ∧ i + j < s + W then binCount A h i * binCount A h j else 0 : ℕ) + 2 * #(A + A) : ℕ) : ℝ)
+        ≤ ((2 * ((W + 1) * h) + #A * #A + #A : ℕ) : ℝ) := by exact_mod_cast hcount
+    push_cast at h3
+    unfold winSum
+    rw [hkdef]
+    linarith
+  have hup : (2 * #(A + A) : ℝ) ≤ k * k + k := by
+    have := card_add_self_le A
+    have h4 : 2 * #(A + A) ≤ #A * #A + #A := by
+      have h5 : 2 * (#A + 1).choose 2 = #A * #A + #A := by
+        rw [Nat.choose_two_right]
+        have := Nat.even_mul_succ_self #A
+        have h6 : (#A + 1) * (#A + 1 - 1) = #A * (#A + 1) := by
+          rw [Nat.add_sub_cancel]; ring
+        rw [h6, Nat.mul_div_cancel' this.two_dvd]; ring
+      omega
+    have h4' : ((2 * #(A + A) : ℕ) : ℝ) ≤ ((#A * #A + #A : ℕ) : ℝ) := by exact_mod_cast h4
+    push_cast at h4'
+    rw [hkdef]; linarith
+  rw [hws] at hsW
+  have hW1 : (1 : ℝ) ≤ (W : ℝ) + 1 := by have : (0 : ℝ) ≤ W := Nat.cast_nonneg W; linarith
+  have hMh' : (M : ℝ) * h ≤ N + M := by
+    have : ((M * h : ℕ) : ℝ) ≤ ((N + M - 1 : ℕ) : ℝ) := by exact_mod_cast hMh
+    rw [Nat.cast_mul] at this
+    have h7 : ((N + M - 1 : ℕ) : ℝ) ≤ N + M := by
+      have : N + M - 1 ≤ N + M := Nat.sub_le _ _
+      exact_mod_cast this
+    linarith
+  -- hsW : κ (W+1) ≤ M (1/k)^2 S
+  set S := winSum M s W (fun i => (binCount A h i : ℝ)) with hS
+  have hk2 : 0 < k ^ 2 := by positivity
+  have e1 : κ * ((W : ℝ) + 1) * k ^ 2 ≤ M * S := by
+    have := mul_le_mul_of_nonneg_right hsW hk2.le
+    calc κ * ((W : ℝ) + 1) * k ^ 2 ≤ M * ((1 / k) ^ 2 * S) * k ^ 2 := this
+      _ = M * S := by field_simp
+  have e2 : (M : ℝ) * S ≤ M * (2 * (((W : ℝ) + 1) * h) + (k * k + k - 2 * #(A + A))) := by
+    apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg M)
+    linarith
+  have hE : 0 ≤ k * k + k - 2 * #(A + A) := by linarith
+  have e3 : κ * k ^ 2 * ((W : ℝ) + 1) ≤ ((W : ℝ) + 1) * (2 * M * h + M * (k * k + k - 2 * #(A + A))) := by
+    have hME : 0 ≤ (M : ℝ) * (k * k + k - 2 * #(A + A)) := mul_nonneg (Nat.cast_nonneg M) hE
+    nlinarith
+  have e4 : κ * k ^ 2 ≤ 2 * M * h + M * (k * k + k - 2 * #(A + A)) := by
+    have hWpos : 0 < (W : ℝ) + 1 := by linarith
+    have := e3
+    rw [mul_comm ((W : ℝ) + 1)] at this
+    exact le_of_mul_le_mul_right this hWpos
+  have e5 : (2 : ℝ) * M * h ≤ 2 * N + 2 * M := by nlinarith
+  have : (k * k : ℝ) = k ^ 2 := by ring
+  nlinarith

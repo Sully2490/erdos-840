@@ -1,0 +1,62 @@
+lean/AutoconvolutionUpper.lean:180:76: warning: Variable name `hκ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hκ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+lean/AutoconvolutionUpper.lean:338:31: warning: This simp argument is unused:
+  Pi.mul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Pi.div_apply, hch]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+lean/AutoconvolutionUpper.lean:567:38: warning: This simp argument is unused:
+  List.getElem?_set
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [List.getD_eq_getElem?_getD, hji, Ne.symm hji]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+lean/AutoconvolutionUpper.lean:684:23: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+lean/AutoconvolutionUpper.lean:689:23: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+lean/AutoconvolutionUpper.lean:694:42: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+lean/AutoconvolutionUpper.lean:698:36: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+lean/AutoconvolutionUpper.lean:711:36: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+lean/AutoconvolutionUpper.lean:712:30: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+lean/AutoconvolutionUpper.lean:717:36: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+lean/AutoconvolutionUpper.lean:718:30: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+'Erdos840AC.pairs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos840AC.quasiSidon_le_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos840AC.chk_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos840AC.cert_of_forest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos840AC.cert6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos840AC.quasiSidon_le_sqrt_100_29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos840AC.quasiSidon_le_pikhurko' depends on axioms: [propext, Classical.choice, Quot.sound]
+(elapsed 414s, Lean (version 4.35.0-rc2)
+LEAN_CHECK_CIO: ACCEPTED
+exit=0 wall=414s

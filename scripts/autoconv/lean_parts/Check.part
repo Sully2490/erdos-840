@@ -1,0 +1,63 @@
+
+/-! ### Finite checker for `Cert M κ` (reflective branch-and-bound) -/
+
+/-- window enumeration (same order as the generator): `(s, W)` with `W ≥ 1`, `s + W ≤ 2M-1`. -/
+def windows (M : ℕ) : List (ℕ × ℕ) :=
+  (List.range (2 * M - 1)).flatMap fun w0 => (List.range (2 * M - 1 - w0)).map fun k => (k, w0 + 1)
+
+/-- mixture of windows: triples `(s, W, weight)`; `Bf` is the induced kernel `B_s = M Σ λ [s ≤ s' < s+W]`. -/
+def Bf (M : ℕ) (lam : List (ℕ × ℕ × ℕ)) (s : ℕ) : ℤ :=
+  (lam.map fun t => (M : ℤ) * (t.2.2 : ℤ) * (if t.1 ≤ s ∧ s < t.1 + t.2.1 then 1 else 0)).sum
+
+def LamSum (lam : List (ℕ × ℕ × ℕ)) : ℤ :=
+  (lam.map fun t => (t.2.2 : ℤ) * ((t.2.1 : ℤ) + 1)).sum
+
+def Gf (M : ℕ) (lam : List (ℕ × ℕ × ℕ)) (L : ℕ → ℤ) (j : ℕ) : ℤ :=
+  ∑ i ∈ range M, Bf M lam (i + j) * L i
+
+def Kf (M : ℕ) (lam : List (ℕ × ℕ × ℕ)) (L : ℕ → ℤ) : ℤ :=
+  ∑ i ∈ range M, ∑ j ∈ range M, Bf M lam (i + j) * L i * L j
+
+def rhsF (M : ℕ) (lam : List (ℕ × ℕ × ℕ)) (L U : ℕ → ℤ) (D mu : ℤ) : ℤ :=
+  mu * D + ∑ j ∈ range M, min ((2 * Gf M lam L j - mu) * L j) ((2 * Gf M lam L j - mu) * U j)
+    - Kf M lam L
+
+/-- leaf test: the multiplier `mu = 2 G_{j0}` (a breakpoint, chosen by the generator) makes the McCormick/dual bound reach `κ = p/q`. -/
+def leafOK (M : ℕ) (D p q : ℤ) (L U : ℕ → ℤ) (j0 : ℕ) (lam : List (ℕ × ℕ × ℕ)) : Bool :=
+  decide (lam ≠ []) && lam.all (fun t => decide (0 < t.2.2)) &&
+    decide (p * LamSum lam * D * D ≤ q * rhsF M lam L U D (2 * Gf M lam L j0))
+
+/-- token stream: `0` = empty box, `1` = leaf (then the breakpoint index `j0`, then `n`, then `n` pairs `(s + 16 W, weight)`),
+`2` = reference to a separately verified sub-box (then its index), `i+3` = split coordinate `i` at the midpoint. -/
+def decodeLam : ℕ → List ℕ → List (ℕ × ℕ × ℕ) × List ℕ
+  | 0, r => ([], r)
+  | n + 1, x :: w :: r =>
+      let q := decodeLam n r
+      ((x % 16, x / 16, w) :: q.1, q.2)
+  | _ + 1, r => ([], r)
+
+def chk (M : ℕ) (D p q : ℤ) (refs : List (List ℤ × List ℤ)) :
+    ℕ → List ℤ → List ℤ → List ℕ → Option (List ℕ)
+  | 0, _, _, _ => none
+  | _ + 1, _, _, [] => none
+  | _ + 1, L, U, 0 :: r =>
+      if decide (D < ∑ j ∈ range M, L.getD j 0) || decide ((∑ j ∈ range M, U.getD j 0) < D)
+      then some r else none
+  | _ + 1, L, U, 1 :: j0 :: k :: r =>
+      let d := decodeLam k r
+      if leafOK M D p q (fun i => L.getD i 0) (fun i => U.getD i 0) j0 d.1 then some d.2 else none
+  | _ + 1, L, U, 2 :: idx :: r =>
+      if decide (refs[idx]? = some (L, U)) then some r else none
+  | n + 1, L, U, (i + 3) :: r =>
+      if decide (i < M) then
+        let m := (L.getD i 0 + U.getD i 0) / 2
+        match chk M D p q refs n L (U.set i m) r with
+        | none => none
+        | some r' => chk M D p q refs n (L.set i m) U r'
+      else none
+  | _ + 1, _, _, _ => none
+
+/-- check one referenced sub-box on its own -/
+def subCheck (M : ℕ) (D p q : ℤ) (x : List ℤ × List ℤ × List ℕ) : Bool :=
+  decide (x.1.length = M ∧ x.2.1.length = M) &&
+    decide (chk M D p q [] 64 x.1 x.2.1 x.2.2 = some [])

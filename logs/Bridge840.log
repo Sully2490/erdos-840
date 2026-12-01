@@ -1,0 +1,4 @@
+'bridge_freud_lower_of_primeGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'bridge_one_div_sqrt3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos840.erdos_840.variants.erdos_freud_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos840.erdos_840.variants.erdos_freud_lower' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

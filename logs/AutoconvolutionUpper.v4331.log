@@ -1,0 +1,30 @@
+AutoconvolutionUpper.lean:180:76: warning: Variable name `hκ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hκ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+AutoconvolutionUpper.lean:338:31: warning: This simp argument is unused:
+  Pi.mul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Pi.div_apply, hch]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+AutoconvolutionUpper.lean:567:38: warning: This simp argument is unused:
+  List.getElem?_set
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [List.getD_eq_getElem?_getD, hji, Ne.symm hji]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Erdos840AC.pairs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos840AC.quasiSidon_le_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos840AC.chk_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos840AC.cert_of_forest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos840AC.cert6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos840AC.quasiSidon_le_sqrt_100_29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos840AC.quasiSidon_le_pikhurko' depends on axioms: [propext, Classical.choice, Quot.sound]
+LEAN_CHECK: ACCEPTED
+exit=0 wall=399s
+ALLDONE

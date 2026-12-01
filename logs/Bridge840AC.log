@@ -1,0 +1,17 @@
+olean_rc=0
+lean/Bridge840AC.lean:25:14: warning: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+lean/Bridge840AC.lean:28:21: warning: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'bridge_le_sqrt_100_29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'pikhurko_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos840.erdos_840.variants.pikhurko' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+ALLDONE

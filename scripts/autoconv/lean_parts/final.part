@@ -1,0 +1,33 @@
+
+/-! ### Main results -/
+
+/-- **Unconditional bound** `c ≤ √(100/29) = 1.85695…` for every quasi-Sidon constant `c`
+(improving on Pikhurko's `1.8639…`). Proof: the finite binning reduction with the kernel-checked
+certificate `cert6` (`M = 6`, `κ = 29/50`, i.e. `C_AC`-style constant `2κ = 1.16`). -/
+theorem quasiSidon_le_sqrt_100_29 {c : ℝ} (hc : IsQuasiSidonConstant c) : c ≤ Real.sqrt (100 / 29) := by
+  have h6 : Cert 6 ((29 : ℝ) / 50) := by
+    have := cert6
+    norm_num at this
+    exact this
+  have := quasiSidon_le_of_cert (M := 6) (κ := 29 / 50) (by norm_num) (by norm_num) h6 hc
+  have e : (2 : ℝ) / (29 / 50) = 100 / 29 := by norm_num
+  rwa [e] at this
+
+/-- **Pikhurko's bound (`erdos_840.variants.pikhurko`), proved**: every quasi-Sidon constant satisfies
+`c ≤ (1/4 + 1/(π+2)²)^(-1/2) = 1.8639…` (this follows from the stronger `√(100/29)`). -/
+theorem quasiSidon_le_pikhurko {c : ℝ} (hc : IsQuasiSidonConstant c) :
+    c ≤ (1 / 4 + 1 / (Real.pi + 2) ^ 2) ^ (-(1 : ℝ) / 2) := by
+  have h0 := quasiSidon_le_sqrt_100_29 hc
+  have hpi : (3 : ℝ) < Real.pi := Real.pi_gt_three
+  have hsq : (25 : ℝ) ≤ (Real.pi + 2) ^ 2 := by nlinarith
+  have hx : 1 / 4 + 1 / (Real.pi + 2) ^ 2 ≤ (29 : ℝ) / 100 := by
+    have : 1 / (Real.pi + 2) ^ 2 ≤ (1 : ℝ) / 25 :=
+      one_div_le_one_div_of_le (by norm_num) hsq
+    linarith
+  have hx0 : 0 < 1 / 4 + 1 / (Real.pi + 2) ^ 2 := by positivity
+  have e : (-(1 : ℝ) / 2) = -(1 / 2) := by ring
+  rw [e, Real.rpow_neg hx0.le, ← Real.sqrt_eq_rpow]
+  have h1 : Real.sqrt (100 / 29) = (Real.sqrt (29 / 100))⁻¹ := by
+    rw [← Real.sqrt_inv]; norm_num
+  rw [h1] at h0
+  exact h0.trans (inv_anti₀ (Real.sqrt_pos.2 hx0) (Real.sqrt_le_sqrt hx))

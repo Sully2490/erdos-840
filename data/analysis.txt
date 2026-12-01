@@ -1,0 +1,51 @@
+== k=0 cross-check: max Sidon size in [1,n] from CP-SAT (collisions=0, status OPTIMAL/ proven) vs Golomb A003022 (n >= L_m+1 <=> m marks)
+  n= 2: CP-SAT Sidon max=2  A003022-expected=2  k=3 proved to need >=1 collision by CP-SAT: False  OK
+  n= 3: CP-SAT Sidon max=2  A003022-expected=2  k=3 proved to need >=1 collision by CP-SAT: True  OK
+  n= 4: CP-SAT Sidon max=3  A003022-expected=3  k=4 proved to need >=1 collision by CP-SAT: True  OK
+  n= 5: CP-SAT Sidon max=3  A003022-expected=3  k=4 proved to need >=1 collision by CP-SAT: True  OK
+  n= 6: CP-SAT Sidon max=3  A003022-expected=3  k=4 proved to need >=1 collision by CP-SAT: True  OK
+  n= 7: CP-SAT Sidon max=4  A003022-expected=4  k=5 proved to need >=1 collision by CP-SAT: True  OK
+  n= 8: CP-SAT Sidon max=4  A003022-expected=4  k=5 proved to need >=1 collision by CP-SAT: True  OK
+  n= 9: CP-SAT Sidon max=4  A003022-expected=4  k=5 proved to need >=1 collision by CP-SAT: True  OK
+  n=10: CP-SAT Sidon max=4  A003022-expected=4  k=5 proved to need >=1 collision by CP-SAT: True  OK
+  n=11: CP-SAT Sidon max=4  A003022-expected=4  k=5 proved to need >=1 collision by CP-SAT: True  OK
+  n=12: CP-SAT Sidon max=5  A003022-expected=5  k=6 proved to need >=1 collision by CP-SAT: True  OK
+  n=13: CP-SAT Sidon max=5  A003022-expected=5  k=6 proved to need >=1 collision by CP-SAT: True  OK
+  n=14: CP-SAT Sidon max=5  A003022-expected=5  k=6 proved to need >=1 collision by CP-SAT: True  OK
+  n=15: CP-SAT Sidon max=5  A003022-expected=5  k=6 proved to need >=1 collision by CP-SAT: True  OK
+  n=16: CP-SAT Sidon max=5  A003022-expected=5  k=6 proved to need >=1 collision by CP-SAT: True  OK
+  n=17: CP-SAT Sidon max=5  A003022-expected=5  k=6 proved to need >=1 collision by CP-SAT: True  OK
+  n=18: CP-SAT Sidon max=6  A003022-expected=6  k=7 proved to need >=1 collision by CP-SAT: True  OK
+  n=19: CP-SAT Sidon max=6  A003022-expected=6  k=7 proved to need >=1 collision by CP-SAT: True  OK
+  n=20: CP-SAT Sidon max=6  A003022-expected=6  k=7 proved to need >=1 collision by CP-SAT: True  OK
+  n=21: CP-SAT Sidon max=6  A003022-expected=6  k=7 proved to need >=1 collision by CP-SAT: True  OK
+  n=22: CP-SAT Sidon max=6  A003022-expected=6  k=7 proved to need >=1 collision by CP-SAT: True  OK
+  n=23: CP-SAT Sidon max=6  A003022-expected=6  k=7 proved to need >=1 collision by CP-SAT: True  OK
+  n=24: CP-SAT Sidon max=6  A003022-expected=6  k=7 proved to need >=1 collision by CP-SAT: True  OK
+  n=25: CP-SAT Sidon max=6  A003022-expected=6  k=7 proved to need >=1 collision by CP-SAT: True  OK
+  n=26: CP-SAT Sidon max=7  A003022-expected=7  k=8 proved to need >=1 collision by CP-SAT: True  OK
+  n=27: CP-SAT Sidon max=7  A003022-expected=7  k=8 proved to need >=1 collision by CP-SAT: False  OK
+  n=28: CP-SAT Sidon max=7  A003022-expected=7  k=8 proved to need >=1 collision by CP-SAT: False  OK
+  n=29: CP-SAT Sidon max=7  A003022-expected=7  k=8 proved to need >=1 collision by CP-SAT: False  OK
+  n=30: CP-SAT Sidon max=7  A003022-expected=7  k=8 proved to need >=1 collision by CP-SAT: False  OK
+  n=31: CP-SAT Sidon max=7  A003022-expected=7  k=8 proved to need >=1 collision by CP-SAT: False  OK
+  n=32: CP-SAT Sidon max=7  A003022-expected=7  k=8 proved to need >=1 collision by CP-SAT: False  OK
+  mismatches: 0
+
+== exact min collisions col(k,n)=C(k+1,2)-s(k,n)   ('*' = time limit, only an upper bound; value is best found)
+  n=16: k=5:0  k=6:1  k=7:3  k=8:7  k=9:14  k=10:24
+  n=20: k=5:0  k=6:0  k=7:2  k=8:3  k=9:9  k=10:16  k=11:27
+  n=24: k=5:0  k=6:0  k=7:1  k=8:3  k=9:6  k=10:12  k=11:20  k=12:31
+  n=28: k=5:0  k=6:0  k=7:0  k=8:2*  k=9:4*  k=10:8  k=11:15  k=12:23  k=13:36
+  n=30: k=5:0  k=6:0  k=7:0  k=8:1*  k=9:3*  k=10:6  k=11:13  k=12:21  k=13:32  k=14:46
+  n=32: k=5:0  k=6:0  k=7:0  k=8:1*  k=9:3*  k=10:6*  k=11:11  k=12:19  k=13:29  k=14:42
+
+== largest k with exact min collisions <= eps*C(k,2)   (only counting proven OPTIMAL rows; k_S = Sidon max)
+  eps=0.0: n=12:k=5(c=1.44)  n=15:k=5(c=1.29)  n=18:k=6(c=1.41)  n=21:k=6(c=1.31)  n=24:k=6(c=1.22)  n=27:k=7(c=1.35)  n=30:k=7(c=1.28)
+  eps=0.05: n=12:k=5(c=1.44)  n=15:k=5(c=1.29)  n=18:k=6(c=1.41)  n=21:k=6(c=1.31)  n=24:k=7(c=1.43)  n=27:k=7(c=1.35)  n=30:k=7(c=1.28)
+  eps=0.1: n=12:k=5(c=1.44)  n=15:k=6(c=1.55)  n=18:k=7(c=1.65)  n=21:k=7(c=1.53)  n=24:k=7(c=1.43)  n=27:k=7(c=1.35)  n=30:k=7(c=1.28)
+  eps=0.2: n=12:k=6(c=1.73)  n=15:k=7(c=1.81)  n=18:k=8(c=1.89)  n=21:k=8(c=1.75)  n=24:k=9(c=1.84)  n=27:k=10(c=1.92)  n=30:k=10(c=1.83)
+
+== reflection-symmetric optimum s_sym(k,n) vs exact s(k,n)  (equal => symmetric E-F shape attains the exact optimum)
+  114/199 proven-optimal (n,k) pairs: symmetric optimum == global optimum
+  pairs where symmetric is strictly worse (n,k,s_sym,s_exact), k>=5: [(9, 5, 13, 14), (11, 5, 13, 14), (13, 5, 13, 15), (14, 6, 19, 20), (15, 5, 13, 15), (15, 6, 19, 20), (16, 6, 19, 20), (17, 5, 13, 15), (17, 6, 19, 20), (17, 7, 25, 26), (17, 8, 29, 30), (18, 6, 19, 21), (19, 5, 13, 15), (19, 6, 19, 21), (19, 7, 25, 26), (20, 6, 19, 21), (21, 5, 13, 15), (21, 6, 19, 21), (21, 7, 25, 26), (22, 6, 19, 21), (23, 5, 13, 15), (23, 6, 19, 21), (23, 7, 25, 27), (23, 9, 37, 38), (24, 6, 19, 21), (25, 5, 13, 15), (25, 6, 19, 21), (25, 7, 25, 27), (25, 11, 47, 48), (26, 6, 19, 21), (26, 8, 33, 34), (27, 5, 13, 15), (27, 6, 19, 21), (27, 7, 25, 28), (28, 6, 19, 21), (29, 5, 13, 15), (29, 6, 19, 21), (29, 7, 25, 28), (29, 12, 55, 56), (30, 6, 19, 21)]

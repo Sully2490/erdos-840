@@ -1,0 +1,14 @@
+'Erdos840Sprint.IsSidon.card_add_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos840Sprint.efSet_card_add_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos840Sprint.card_add_self_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos840Sprint.ruzsaSet_sidon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos840Sprint.ruzsaSet_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos840Sprint.ruzsaSet_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos840Sprint.quasiSidon_of_sidonDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos840Sprint.sidonDensity_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos840Sprint.sidonDensity_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos840Sprint.quasiSidon_one_div_sqrt3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos840Sprint.erdos_freud_lower_of_primeGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos840Sprint.erdos_freud_lower_of_sidonDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+(elapsed 35s, Lean (version 4.35.0-rc2)
+LEAN_CHECK_CIO: ACCEPTED

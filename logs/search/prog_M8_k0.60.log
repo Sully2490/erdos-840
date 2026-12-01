@@ -1,0 +1,9 @@
+  progress: nodes=59152 leaves=29572 certified_root_box_fraction=0.998046 maxdepth=63 t=120s
+  progress: nodes=92899 leaves=46446 certified_root_box_fraction=0.999961 maxdepth=63 t=244s
+  progress: nodes=92905 leaves=46449 certified_root_box_fraction=0.999961 maxdepth=63 t=447s
+  progress: nodes=134875 leaves=67431 certified_root_box_fraction=0.999977 maxdepth=63 t=567s
+  progress: nodes=198949 leaves=99470 certified_root_box_fraction=0.999984 maxdepth=63 t=687s
+  progress: nodes=262172 leaves=131082 certified_root_box_fraction=0.999990 maxdepth=63 t=807s
+  progress: nodes=325510 leaves=162749 certified_root_box_fraction=0.999992 maxdepth=63 t=927s
+certified_root_box_fraction=1.000000
+M=8 kappa=0.6 c<=1.8257: LP-McCormick B&B nodes=386599 leaves=193300 open=0 maxdepth=63 time=1043s DONE
