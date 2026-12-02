@@ -62,10 +62,23 @@ among others:
     inequality", arXiv:2210.16437 (2022), published as "An optimal L^2
     autoconvolution inequality", Canad. Math. Bull. (2023). This concerns
     the L^2 constant, not the L^infinity constant, and gives no improvement
-    for quasi-Sidon sets.
-The Lean theorem in this repository does NOT use any of these constants: it
-proves a self-contained finite (6-bin) version and obtains c <= sqrt(100/29).
-The values above are quoted from the cited sources as background only.
+    for quasi-Sidon sets;
+  * A. Piterbarg, J. Bajaj and D. Vincent, "A new lower bound for the
+    supremum of autoconvolutions" (2026), preprint and Lean development at
+    https://github.com/AndreiPiterbarg/sidon-autocorrelation (no arXiv or
+    DOI identifier known to us; reported lower bound 1.292, listed as
+    unverified in Tao's optimization-constants table);
+  * S. Kim and M. Pilanci, "AI-Assisted Discovery of Convex Relaxations via
+    Dual Agents", arXiv:2606.31182 (2026) (reported lower bound 1.2937).
+The headline Lean theorem of this repository, c <= sqrt(400/131) =
+1.747408..., uses exactly one autoconvolution constant: Akhtyamov's
+C1a >= 131/100 from the included files lean/C1aLowerBound/ (see above),
+through the finite box-smoothing bridge lean/QuasiSidonBridge.lean. None of
+the constants listed above is used. The weaker bounds c <= sqrt(100/29) and
+Pikhurko's constant keep an independent, self-contained finite (6-bin)
+proof in lean/AutoconvolutionUpper.lean that uses no autoconvolution
+constant at all. The values above are quoted from the cited sources as
+background only.
 
 The Lean 4 statements `erdos_840`, `erdos_840.variants.pikhurko` and
 `erdos_840.variants.erdos_freud_lower` are taken from Google DeepMind's

@@ -1,7 +1,7 @@
 /-
 # Erdős Problem 840 (quasi-Sidon sets): an elementary, measure-free upper bound `c ≤ 1.85695…`
 
-Strictly local research sprint file (Sprint 2).  Stack: Lean v4.35.0-rc2 / Mathlib 0653561 (Conjectures.io pin).
+Toolchain: Lean v4.35.0-rc2 / Mathlib 0653561 (pinned in `lean-toolchain` and `lake-manifest.json`).
 No unproved goals, no compiler-evaluation tactics; the large finite check is a kernel reduction
 (`decide +kernel`).  Every theorem depends only on `propext`, `Classical.choice`, `Quot.sound`.
 

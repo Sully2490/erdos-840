@@ -28,7 +28,7 @@ No discrepancy between the formal and mathematical statements was found.
 
 | Component | Version |
 |---|---|
-| Conjectures.io pin | Lean `v4.35.0-rc2`, Mathlib `0653561`, formal-conjectures `6adcbe1` |
+| formal-conjectures pin | Lean `v4.35.0-rc2`, Mathlib `0653561`, formal-conjectures `6adcbe1` |
 | Second toolchain | Lean `v4.33.1` with Mathlib/formal-conjectures checkout |
 | Checkers | one script per toolchain: elaborate a single file, fail on errors/`sorry`/non-standard axioms, print `#print axioms` |
 | Bridges | `lake env` of the validator checkout plus an extra `LEAN_PATH`; upstream `840.lean` has no prebuilt `.olean` in either environment, so it is compiled first (`scripts/autoconv/bridge.sh`) |
@@ -136,6 +136,7 @@ Only finitely many indicator functions of intervals are integrated; there is no 
 * `lake build` (whole project, 8 940 jobs): success, 425 s wall on an 8-core / 16 GB machine (mostly the 6-bin certificate; `C1aLowerBound.Proof` 39 s, `QuasiSidonBridge` 11 s). `#print axioms` for `Erdos840.quasiSidon_le_sqrt_400_131`, `Erdos840.quasiSidon_le_sqrt_100_29`, `Erdos840.erdos_840.variants.pikhurko`, `QuasiSidonBridge.box_ineq`, `C1aLower.normalized_bound_131_div_100`, `C1aLower.C1a_ge_131_div_100`: all `[propext, Classical.choice, Quot.sound]`.
 * **Lean kernel** and **NanoDa** (`lake comparator`, statement match against `Challenge` plus replay; toolchain-bundled `nanoda_bin`): "nanoda kernel accepts the solution", "Lean default kernel accepts the solution", "Your solution is okay!" — rc 0, 490 s wall for the whole comparator run (build replay, export, both kernels).
 * **con-ron** (toolchain-bundled, sha256 `4e5616d9…acef`, `--verified --jobs=4`) on the `leanexport` stream of `Solution` with the same roots as `lake comparator` (sha256 `e0b3dab0…4769`, 42 780 records): "accepted 42750 declarations (--verified)" — rc 0, 156 s wall, peak RSS 9 826 MiB (run on a 32-thread / 62 GB machine under a 32 GB memory cap; on the 16 GB machine con-ron is OOM-killed, as for the earlier package). Keeping the 6-bin certificate alongside the `C_{1a}` proof therefore costs no extra memory relative to the earlier `palomar-prep` con-ron run (10 927 MiB).
+* **Lake target split and re-verification** (`logs/palomar-1747/lakesplit.log`). The proof sources are now three Lake libraries: `QuasiSidon1747` (`QuasiSidonBridge`, `C1aLowerBound.*`), `AutoconvolutionCert` (`AutoconvolutionUpper`) and `Erdos840Lower` (`Erdos840`); `Challenge`, `Solution` and `comparator.json` are unchanged. After an edit to `QuasiSidonBridge.lean`, `lake build QuasiSidon1747` takes 19 s wall (8 934 jobs; the certificate is not in its build graph), and rebuilding `Solution` after an edit to `Solution.lean` takes 8 s, against 397 s for a full `lake build` that recompiles `AutoconvolutionUpper` (392 s). After one-line header-comment edits to `AutoconvolutionUpper.lean` and `Erdos840.lean`, `lake comparator` again reports both kernels accepting (rc 0, 487 s wall), the `leanexport` stream of `Solution` is byte-identical (sha256 `e0b3dab0…4769`), and con-ron accepts it again (rc 0, 143 s wall, peak RSS 11 576 MiB, same 32 GB cap).
 
 ## 6. Verdict
 * No improvement of the lower bound `2/√3`.

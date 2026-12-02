@@ -18,8 +18,13 @@ project:
     c ≤ (1/4 + 1/(π+2)²)^(-1/2) = 1.8639… (the statement erdos_840.variants.pikhurko of
     formal-conjectures) keep an independent, elementary 6-bin proof adapting the
     Cloninger–Steinerberger relaxation, closed by a branch-and-bound certificate checked by kernel
-    reduction. The result is of interest to specialists in additive combinatorics, Sidon-type
-    sets and autoconvolution inequalities.
+    reduction. The formalization contributions are: (1) a Lean 4 proof of the finite
+    box-smoothing bridge from a C1a lower bound to the formal-conjectures predicate
+    IsQuasiSidonConstant without weak limits or compactness (to our knowledge the first); (2) an
+    independent formal proof of Pikhurko's bound and of √(100/29) that uses no autoconvolution
+    constant; and (3) acceptance of the compared theorems by the Lean, NanoDa and con-ron kernels.
+    The result is of interest to specialists in additive combinatorics, Sidon-type sets and
+    autoconvolution inequalities.
   authors:
     - "Sean Edward Sullivan"
   license: "Apache-2.0"
@@ -116,6 +121,54 @@ sources:
       Autoconvolution lower bound 1.151 as tabulated by Cloninger–Steinerberger; numerically
       equal to 1 + 4/(π+2)². Not read directly.
     license: "unknown"
+  - title: "Grokability in five inequalities"
+    authors:
+      - "Paata Ivanisvili"
+      - "Xinyuan Xie"
+    id: "arXiv:2605.05193"
+    type: "paper"
+    location: "Theorem 5"
+    relationship: "background"
+    note: >-
+      Autoconvolution lower bound 1.2802 (a refinement of the Cloninger–Steinerberger error term),
+      which through the same reduction gives c ≤ 1.7677. Context only; not used.
+    license: "unknown"
+  - title: "An almost-tight L^2 autoconvolution inequality"
+    authors:
+      - "Ethan Patrick White"
+    id: "arXiv:2210.16437"
+    type: "paper"
+    location: "Published as \"An optimal L^2 autoconvolution inequality\", Canad. Math. Bull. (2023)"
+    relationship: "background"
+    note: >-
+      Concerns the L^2 autoconvolution constant, not the L^∞ constant C1a; gives no quasi-Sidon
+      bound. Context only.
+    license: "unknown"
+  - title: "A new lower bound for the supremum of autoconvolutions"
+    authors:
+      - "Andrei Piterbarg"
+      - "Jai Bajaj"
+      - "Derrick Vincent"
+    id: "https://github.com/AndreiPiterbarg/sidon-autocorrelation"
+    type: "other"
+    location: "Preprint and Lean development in the GitHub repository (2026); no arXiv or DOI identifier known"
+    relationship: "background"
+    note: >-
+      Reported autoconvolution lower bound C1a ≥ 1.292 (listed as unverified in Tao's
+      optimization-constants table), which through the same reduction would give c ≤ 1.7596.
+      Context only; not used.
+    license: "unknown"
+  - title: "AI-Assisted Discovery of Convex Relaxations via Dual Agents"
+    authors:
+      - "Sungyoon Kim"
+      - "Mert Pilanci"
+    id: "arXiv:2606.31182"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Reported autoconvolution lower bound 1.2937 (interval-arithmetic dual certificate), which
+      through the same reduction would give c ≤ 1.7584. Context only; not used.
+    license: "unknown"
 
 related_formalizations:
   - id: "PALOMAR-2026-11-27-000088"
@@ -179,9 +232,10 @@ fidelity:
     sets with |A_N| ~ c √N for every N, which is the formal-conjectures reading of the problem.
     The headline constant √(400/131) ≈ 1.747408 depends on Akhtyamov's C1a ≥ 131/100, which is
     machine-checked (and re-checked here by the Lean, NanoDa and con-ron kernels) but, as far as
-    we know, not peer-reviewed; the best published autoconvolution bounds (1.2802, Ivanisvili–Xie
-    2026; 1.292, Piterbarg–Bajaj–Vincent 2026) would give 1.7677 and 1.7596 through the same
-    reduction. The reduction itself is standard, so no novelty is claimed beyond a complete,
+    we know, not peer-reviewed; other recent, also not peer-reviewed, autoconvolution bounds
+    (1.2802, Ivanisvili–Xie 2026; 1.292, Piterbarg–Bajaj–Vincent 2026; 1.2937, Kim–Pilanci 2026)
+    would give 1.7677, 1.7596 and 1.7584 through the same reduction, and any larger verified C1a
+    bound would improve the constant in the same way. The reduction itself is standard, so no novelty is claimed beyond a complete,
     finite, kernel-checked proof of the explicit constant. Literature status: a full-text audit of
     Pikhurko, Matolcsi–Vinuesa, Cloninger–Steinerberger, White (arXiv:2210.16437) and
     Ivanisvili–Xie (arXiv:2605.05193) found no quasi-Sidon bound below 1.8639; Erdős (1981),

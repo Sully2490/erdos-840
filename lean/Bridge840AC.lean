@@ -6,7 +6,7 @@ public import AutoconvolutionUpper
 
 @[expose] public section
 
-/-! Faithfulness bridge for Sprint 2: `Erdos840AC.IsQuasiSidonConstant` is definitionally the upstream
+/-! Faithfulness bridge: `Erdos840AC.IsQuasiSidonConstant` is definitionally the upstream
 `Erdos840.IsQuasiSidonConstant`, so the unconditional bound transfers verbatim, and it has *exactly the type*
 of the upstream `sorry` `Erdos840.erdos_840.variants.pikhurko`. -/
 

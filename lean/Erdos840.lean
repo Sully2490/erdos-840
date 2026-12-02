@@ -1,7 +1,7 @@
 /-
 # Erdős Problem 840 (quasi-Sidon sets): Erdős–Freud lower-bound construction, formalised
 
-Strictly local research sprint file.  Stack: Lean v4.35.0-rc2 / Mathlib 0653561 (Conjectures.io pin).
+Toolchain: Lean v4.35.0-rc2 / Mathlib 0653561 (pinned in `lean-toolchain` and `lake-manifest.json`).
 No unproved goals (zero `sorry`), no compiler-evaluation tactics, no new axioms; every theorem depends only on
 `propext`, `Classical.choice`, `Quot.sound` (see the `#print axioms` lines at the end).
 

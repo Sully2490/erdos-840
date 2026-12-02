@@ -7,7 +7,7 @@
 #   ./scripts/run_all.sh --lean-only  # Lean checks only
 #
 # Lean checks need
-#   LEAN_CHECK_CIO  path to a checker for the Conjectures.io pin (Lean v4.35.0-rc2, Mathlib 0653561, formal-conjectures 6adcbe1)
+#   LEAN_CHECK_CIO  path to a checker for the formal-conjectures pin (Lean v4.35.0-rc2, Mathlib 0653561, formal-conjectures 6adcbe1)
 #   LEAN_CHECK      path to a checker for Lean v4.33.1 with a Mathlib/formal-conjectures checkout
 # (each is a script that elaborates one file, rejects errors/sorry/non-standard axioms, and prints `#print axioms` output).
 # Each AutoconvolutionUpper check takes about 7 minutes and about 8 GB of RAM (6.3 GB of that is Mathlib itself).

@@ -1,0 +1,35 @@
+# Lake target split (QuasiSidon1747 / AutoconvolutionCert / Erdos840Lower) and re-verification, 2026-12-01
+# Build machine: Linux, 8 cores, 16 GB RAM, Lean v4.35.0-rc2, Mathlib 0653561 (cached oleans)
+## fast target after an edit to lean/QuasiSidonBridge.lean: lake build QuasiSidon1747
+✔ [8933/8934] Built QuasiSidonBridge (14s)
+Build completed successfully (8934 jobs).
+real	0m18.936s
+## Solution after an edit to Solution.lean: lake build Solution
+✔ [8935/8936] Built Solution (3.7s)
+Build completed successfully (8936 jobs).
+real	0m7.778s
+## full lake build after the header-comment edits to AutoconvolutionUpper.lean and Erdos840.lean
+ℹ [8937/8942] Built Erdos840 (7.9s)
+⚠ [8939/8942] Built AutoconvolutionUpper (392s)
+Build completed successfully (8942 jobs).
+real	6m36.978s
+## lake comparator (Lean kernel + toolchain-bundled nanoda_bin as external kernel)
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+real	8m7.199s
+rc=0
+## leanexport of Solution with the comparator roots
+e0b3dab0435d2c98135a9f3072f904da81985514f5d40de3661a736e280b4769  solution.ndjson (identical to the stream accepted in conron.log)
+## con-ron (toolchain-bundled) on a 32-thread / 62 GB Linux machine
+host=<second Linux machine> date=2026-12-01T21:23:53-05:00 cmd: systemd-run --user --scope --unit=erdos840-lakesplit-conron -p MemoryMax=32G -p MemorySwapMax=0 nice -n 19 ./con-ron --verified --jobs=4 --progress=2000 solution.ndjson
+con-ron: parse done: 42780 fold records — 42772 declarations after the 8 built-in prelude records (8 stream copies of prelude records dropped) t=1.332s (parse 1.332s)
+con-ron: install done: 42780/42780 declarations installed, 41864 checks pending t=15.928s (install 14.596s)
+con-ron: check done: 41864/41864 t=142.500s (check 126.572s)
+con-ron: done: parse 1.332s, install 14.596s, check 126.572s, 4 workers t=142.500s
+con-ron: accepted 42750 declarations (--verified)
+RESULT rc=0 wall_s=142.8 peak_rss_MiB=11576 user_s=501 sys_s=17
+4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef  con-ron
+e0b3dab0435d2c98135a9f3072f904da81985514f5d40de3661a736e280b4769  solution.ndjson
