@@ -3,9 +3,14 @@
   "solution_module": "Solution",
   "theorem_names": [
     "Erdos840.erdos_840.variants.pikhurko",
-    "Erdos840.quasiSidon_le_sqrt_100_29"
+    "Erdos840.quasiSidon_le_sqrt_100_29",
+    "Erdos840.quasiSidon_le_sqrt_400_131"
   ],
   "definition_names": [],
-  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
   "enable_nanoda": true
 }

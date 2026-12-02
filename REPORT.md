@@ -5,10 +5,11 @@ All Lean files contain no `sorry`, `admit`, new `axiom`, `native_decide` or `bv_
 `[propext, Classical.choice, Quot.sound]` (see `logs/`).
 
 **Summary.**
-1. #840 is **open**. Formalised here: `c ≤ √(100/29) = 1.85695…`. The best upper bound explicitly stated in the literature for quasi-Sidon sets is Pikhurko's `1.8639…`; `c ≲ 1.768` follows from Cloninger–Steinerberger's autoconvolution bound via a weak-limit step that is not formalised here (§5.1). Lower bound `2/√3` (Erdős–Freud).
-2. `lean/AutoconvolutionUpper.lean` proves unconditionally, kernel-checked on two toolchains, that every quasi-Sidon constant satisfies `c ≤ √(100/29) = 1.85695…`, which is strictly below Pikhurko's `(1/4 + 1/(π+2)²)^(-1/2) = 1.8639…`, and closes the upstream statement `erdos_840.variants.pikhurko` of `formal-conjectures`.
-3. `lean/Erdos840.lean` formalises the Erdős–Freud lower-bound construction and proves unconditionally that `1/√3` is a quasi-Sidon constant, and `2/√3` under an explicit prime-density hypothesis.
-4. Computations (exact finite optima, large-scale constructions, binning numerics) are described in §3 and §5.
+1. #840 is **open**. Formalised here: `c ≤ √(400/131) = 1.747408…` (§5.6), obtained by a finite box-smoothing reduction from P. Akhtyamov's Lean-verified `C_{1a} ≥ 131/100` (included unchanged, Apache-2.0); the independent 6-bin proof of `c ≤ √(100/29) = 1.85695…` is kept (§5.2–5.4). The best upper bound explicitly stated in the literature for quasi-Sidon sets that we found is Pikhurko's `1.8639…`; the reduction used in §5.6 is standard (it turns any autoconvolution lower bound `C` into `c ≤ 2/√C`), so no new mathematical idea is claimed. Lower bound `2/√3` (Erdős–Freud).
+2. `lean/QuasiSidonBridge.lean` proves `quasiSidon_le_sqrt_400_131 : IsQuasiSidonConstant c → c ≤ √(400/131)`; all three Palomar kernels (Lean, NanoDa, con-ron) accept `Solution` (§5.7).
+3. `lean/AutoconvolutionUpper.lean` proves unconditionally, kernel-checked on two toolchains, that every quasi-Sidon constant satisfies `c ≤ √(100/29) = 1.85695…`, which is strictly below Pikhurko's `(1/4 + 1/(π+2)²)^(-1/2) = 1.8639…`, and closes the upstream statement `erdos_840.variants.pikhurko` of `formal-conjectures`.
+4. `lean/Erdos840.lean` formalises the Erdős–Freud lower-bound construction and proves unconditionally that `1/√3` is a quasi-Sidon constant, and `2/√3` under an explicit prime-density hypothesis.
+5. Computations (exact finite optima, large-scale constructions, binning numerics) are described in §3 and §5.
 
 ## 1. Problem statement, status and literature
 
@@ -72,7 +73,7 @@ Theorems:
 * **Autoconvolution constant** (`‖f*f‖_∞ ≥ C (∫f)²`, `f ≥ 0` on `[−1/4, 1/4]`), lower bounds: Cilleruelo–Ruzsa–Trujillo 1.151 (as tabulated by Cloninger–Steinerberger); Martin–O'Bryant 1.183, then 1.263; Matolcsi–Vinuesa, "Improved bounds on the supremum of autoconvolutions", J. Math. Anal. Appl. 372 (2010) 439–447 (arXiv:0907.1379), Theorem 3.2: 1.2748, with upper bound 1.5098; Cloninger–Steinerberger, "On suprema of autoconvolutions with an application to Sidon sets", Proc. AMS 145 (2017) 3191–3200 (arXiv:1403.7988): 1.28 (computer-assisted); Ivanisvili–Xie, "Grokability in five inequalities", arXiv:2605.05193 (2026), Theorem 5: 1.2802 (a refinement of the error term in Cloninger–Steinerberger's Lemma 3); further 2026 claims (1.292, Piterbarg–Bajaj–Vincent, GitHub preprint; 1.30/1.31/1.3113, Lean-formalised preprints; 1.337, hexagonmath.org 2611.00395) are unrefereed and not relied on; upper bounds ≈ 1.5027. E. P. White, "An almost-tight L² autoconvolution inequality" (arXiv:2210.16437, 2022; published as "An optimal L² autoconvolution inequality", Canad. Math. Bull. 2023), treats the **L²** constant (`0.574635728 ≤ μ₂² ≤ 0.574643711`); the L^∞ bound it implies by `‖f*f‖_∞ ≥ ‖f*f‖₂²/‖f*f‖₁` is `C ≥ 1.1493`, weaker than CRT's 1.151, so White's result gives **no** improvement for quasi-Sidon sets.
 * **Method attribution.** The certificate's mechanism (bin masses, windows of bin-sums, the pigeonhole bound `‖h‖_∞ ≥ |I|⁻¹∫_I|h|`, and a search over bin masses) is the Cloninger–Steinerberger scheme (arXiv:1403.7988, §1–2, Lemma 3). The certificate here adapts that relaxation to quasi-Sidon sets in a finite, measure-free form; no originality is claimed for the scheme.
 * **Novelty caveat.** No paper, preprint, problem page or `formal-conjectures` item (2006–2026) was found that states a quasi-Sidon upper bound below `1.8639…`; the Matolcsi–Vinuesa, Cloninger–Steinerberger, White and Ivanisvili–Xie full texts never mention quasi-Sidon sets, Pikhurko or Erdős–Freud. This is absence-of-evidence from searches. However, the published autoconvolution bounds together with the weak-limit step below give `c ≲ 1.768`, which is **stronger** than `√(100/29)`. The formal bound `1.857` is therefore **not claimed as a research-level improvement**; it is new only in the weak sense that it beats the explicitly published quasi-Sidon constant by an elementary, kernel-checked argument.
-* **Unformalised extrapolation.** A weak-limit argument (`μ_N = N^{-1/2} Σ_{a∈A} δ_{a/N}`; every sum has multiplicity `r(s)` with `Σ(r(s)−1) = C(k+1,2) − |A+A| = o(k²)`, so `(μ_N*μ_N)(I) ≤ 2|I| + o(1)`; weak limits satisfy `μ*μ ≤ 2·Leb`) followed by rescaling would give `c ≤ 2/√C` for any published `C`; with `C = 1.28` this would be `c ≤ 1.7678` (`1.7714` with 1.2748). This step has **not** been formalised or independently checked. The same relaxation with the Matolcsi–Vinuesa function (`C ≤ 1.5098`) only rules out ideal-tiling constructions above `2/√1.5098 = 1.6277`.
+* **Unformalised extrapolation.** A weak-limit argument (`μ_N = N^{-1/2} Σ_{a∈A} δ_{a/N}`; every sum has multiplicity `r(s)` with `Σ(r(s)−1) = C(k+1,2) − |A+A| = o(k²)`, so `(μ_N*μ_N)(I) ≤ 2|I| + o(1)`; weak limits satisfy `μ*μ ≤ 2·Leb`) followed by rescaling would give `c ≤ 2/√C` for any published `C`; with `C = 1.28` this would be `c ≤ 1.7678` (`1.7714` with 1.2748). This weak-limit step is not formalised; §5.6 replaces it by a finite box-smoothing argument that is formalised. The same relaxation with the Matolcsi–Vinuesa function (`C ≤ 1.5098`) only rules out ideal-tiling constructions above `2/√1.5098 = 1.6277`.
 
 ### 5.2 The measure-free finite reduction (exact normalisation)
 Let `A ⊆ [1,N]`, `k = |A|`, `h = ⌈N/M⌉`, bins `J_i = (ih, (i+1)h]`, `a_i = |A ∩ J_i|/k`. A window of `W` consecutive bin-sums (`s ≤ i+j < s+W`) lands in `(W+1)h` consecutive integers; the ordered pairs of `A` landing there number at most `2((W+1)h + E)`, with `E = C(k+1,2) − |A+A|` (Lean: `pairs_le`). For quasi-Sidon sets `E = o(k²)` and `k² ~ c²N`, so `(M/(W+1))·Σ_window a_i a_j ≤ 2/c² + o(1)` for every window.
@@ -112,16 +113,41 @@ File `lean/AutoconvolutionUpper.lean` (280 608 bytes, sha256 `39ad01b2c66195d928
 
 **Result:** `c ≤ 1.8639` is proved unconditionally in Lean, and strictly improved to `c ≤ √(100/29) = 1.85695…` (improvement ≈ 0.007). The tools are standard (binning plus Cauchy–Schwarz-type windows); see the novelty caveat in §5.1.
 
+### 5.6 Strengthening to `c ≤ √(400/131)` (`lean/QuasiSidonBridge.lean`)
+**Input.** `lean/C1aLowerBound/Defs.lean` and `lean/C1aLowerBound/Proof.lean` are P. Akhtyamov's files from `https://github.com/akhtyamovpavel/c1a-lower-bound-lean4` at commit `bcfd228e54ad67c5ab209a35ae24dfb439bf69b5` (Apache-2.0; same Lean `v4.35.0-rc2` / Mathlib `0653561` pins; Palomar entry PALOMAR-2026-11-27-000088 v2), copied byte-for-byte (checked with `cmp`). They prove `C1aLower.C1a_ge_131_div_100 : 131/100 ≤ Constant1a.C1a` and the normalised form used here,
+`normalized_bound_131_div_100 : ∀ h, Measurable h → (∀ x, 0 ≤ h x) → (∀ x, 1/4 < |x| → h x = 0) → MemLp h 2 → Integrable h → ∫ h = 1 → ∀ M, (∀ t ∈ [-1/2, 1/2], ∫ h(t−x) h(x) dx ≤ M) → 131/100 ≤ M`.
+`#print axioms C1aLower.C1a_ge_131_div_100`: `[propext, Classical.choice, Quot.sound]`; the module builds in 39 s.
+
+**Finite reduction.** Let `A ⊆ [1,N]`, `k = |A| ≥ 1`, `D = k² + k − 2|A+A| ≥ 0` (twice the number of coincidences among the sums `a+b`, `a ≤ b`), `L ≥ 1` an integer, `σ = 1/(2(N+L))`, `ℓ = Lσ`, and `g = Σ_{a∈A} 1_{[aσ − 1/4 − σ, aσ − 1/4 − σ + ℓ]}`, which is supported in `[−1/4, 1/4]` and has `∫g = kℓ`.
+* `integral_pair`: the overlap of two boxes, `∫ 1_{I_p}(t−x) 1_{I_q}(x) dx`, equals `tent ℓ (t − α_p − α_q)` and so depends only on `p + q` (translation invariance of Lebesgue measure); `0 ≤ tent ≤ ℓ`.
+* `sum_pairs_le`: for any `G : ℕ → [0, ℓ]`, `Σ_{(p,q)∈A×A} G(p+q) ≤ 2 Σ_{n∈A+A} G(n) + ℓ·D` (ordered pairs → `Sym2` with fibres of size ≤ 2 → fibres over `A+A`, each sum with `r` representations costing `G(n) + (r−1)ℓ`).
+* `sum_tent_le`: tents at distinct integer positions overlap with multiplicity at most `L+1` (`card_window_le`: at most `L+1` naturals lie in an interval of length `L`), so `Σ_{n∈S} tent ℓ (s − nσ) ≤ ℓ(L+1)` for every finite `S ⊆ ℕ`.
+* Hence `∫ g(t−x) g(x) dx ≤ ℓ(2(L+1) + D)` for every `t`; applying `normalized_bound_131_div_100` to `h = g/(kℓ)` gives **`box_ineq : (131/100)·k²·L ≤ 2(N+L)·(2(L+1) + D)`**.
+* `ev_box` (with `L = ⌊N/M⌋ + 1`): `(131/100) k² ≤ 4(N + N/M + M + 2) + 2(M+1)·D`.
+* `reduction_box`: along a quasi-Sidon sequence `k²/N → c²`, `k/N → 0`, `|A+A|/N → c²/2`, so `D/N → 0` and `(131/100) c² ≤ 4(1 + 1/M)` for every `M ≥ 1`.
+* **`quasiSidon_le_sqrt_400_131 : IsQuasiSidonConstant c → c ≤ √(400/131)`** (`M → ∞`; `√(400/131) = 2/√1.31 = 1.7474081…`).
+
+Only finitely many indicator functions of intervals are integrated; there is no compactness, weak-limit or measure-theoretic approximation step. `lean/QuasiSidonBridge.lean` has 522 lines, builds in about 11 s, and `#print axioms` gives `[propext, Classical.choice, Quot.sound]` for `box_ineq` and `quasiSidon_le_sqrt_400_131`.
+
+**Relation to the literature.** The smoothing reduction is the standard route from autoconvolution bounds to Sidon-type bounds (Cloninger–Steinerberger §1; cf. the weak-limit form in §5.1); here it is made finite. The constant `√(400/131)` is exactly what it yields from `C_{1a} ≥ 1.31`; the best *published* `C_{1a}` bounds (`1.2802`, Ivanisvili–Xie; `1.292`, Piterbarg–Bajaj–Vincent, GitHub preprint) would give `1.7677` and `1.7596`. Akhtyamov's `1.31` is machine-checked (and re-checked here by three kernels) but, as far as we know, not peer-reviewed. We did not find `√(400/131)` (or `1.7474`) stated for quasi-Sidon sets elsewhere; this is absence-of-evidence from searches.
+
+### 5.7 Palomar kernel verification of the `palomar-1747` package
+`Challenge.lean` (Mathlib imports only) states `quasiSidon_le_sqrt_400_131`, `quasiSidon_le_sqrt_100_29` and `erdos_840.variants.pikhurko`; `Solution.lean` proves the first from `QuasiSidonBridge` and the other two from `AutoconvolutionUpper` (independent of the `C_{1a}` input). Results (Lean `v4.35.0-rc2`, Mathlib `0653561`; logs in `logs/palomar-1747/`):
+* `lake build` (whole project, 8 940 jobs): success, 425 s wall on an 8-core / 16 GB machine (mostly the 6-bin certificate; `C1aLowerBound.Proof` 39 s, `QuasiSidonBridge` 11 s). `#print axioms` for `Erdos840.quasiSidon_le_sqrt_400_131`, `Erdos840.quasiSidon_le_sqrt_100_29`, `Erdos840.erdos_840.variants.pikhurko`, `QuasiSidonBridge.box_ineq`, `C1aLower.normalized_bound_131_div_100`, `C1aLower.C1a_ge_131_div_100`: all `[propext, Classical.choice, Quot.sound]`.
+* **Lean kernel** and **NanoDa** (`lake comparator`, statement match against `Challenge` plus replay; toolchain-bundled `nanoda_bin`): "nanoda kernel accepts the solution", "Lean default kernel accepts the solution", "Your solution is okay!" — rc 0, 490 s wall for the whole comparator run (build replay, export, both kernels).
+* **con-ron** (toolchain-bundled, sha256 `4e5616d9…acef`, `--verified --jobs=4`) on the `leanexport` stream of `Solution` with the same roots as `lake comparator` (sha256 `e0b3dab0…4769`, 42 780 records): "accepted 42750 declarations (--verified)" — rc 0, 156 s wall, peak RSS 9 826 MiB (run on a 32-thread / 62 GB machine under a 32 GB memory cap; on the 16 GB machine con-ron is OOM-killed, as for the earlier package). Keeping the 6-bin certificate alongside the `C_{1a}` proof therefore costs no extra memory relative to the earlier `palomar-prep` con-ron run (10 927 MiB).
+
 ## 6. Verdict
 * No improvement of the lower bound `2/√3`.
 * Formalisation milestones: the Erdős–Freud construction, the Ruzsa Sidon set, the exact transfer to the upstream predicate, an unconditional `1/√3`, `erdos_freud_lower` reduced to one named prime-density hypothesis, and an unconditional `c ≤ √(100/29)` that closes upstream `pikhurko`, on the two toolchains.
-* #840 remains open: `2/√3 ≤ c ≤ √(100/29)`.
+* An unconditional `c ≤ √(400/131) = 1.747408…`, by a finite reduction to P. Akhtyamov's Lean-verified `C_{1a} ≥ 131/100` (§5.6).
+* #840 remains open: `2/√3 ≤ c ≤ √(400/131)`.
 
 ## 7. Next steps
 1. Reduce kernel cost per node (materialise `B` once per leaf, `List` folds instead of `Finset.sum`, `Nat`-only arithmetic via offset encoding); this would allow `M = 7, 8` (κ = .59/.60, `c ≤ 1.841 / 1.826`, 27 k / 193 k leaves).
 2. A stronger leaf relaxation (SDP / second-order cone instead of McCormick) to shrink the trees; `C = 1.25` would need `M ≈ 14–16`.
-3. Formalise the continuum step (weak limit ⇒ `f*f ≤ 2` ⇒ any published autoconvolution lower bound), which would give `c ≤ 1.768`.
-4. Have an expert check the weak-limit step of §5.1, which would show that `1.857` (indeed `≈ 1.768`) is implied by known autoconvolution results.
+3. Done in finite form (§5.6): any Lean-verified lower bound `C` for `C_{1a}` in the normalised form now gives `c ≤ 2/√C` by re-running `box_ineq` with `C` in place of `131/100`.
+4. Independent expert review of `lean/QuasiSidonBridge.lean`'s informal account and of the input `C_{1a} ≥ 131/100`.
 5. Discharge `PrimeGapHyp` (needs the prime number theorem, or Chebyshev bounds with limit) to make `erdos_freud_lower` unconditional.
 6. Computation: settle `k = 8`, `n = 27…33`, extend exact `s(k,n)` with a stronger model, and test multi-centre templates `A = ∪ (c_j ± S_j)` with `S_j` subsets of one Bose set, measuring `κ` at `q ~ 10³`.
 
@@ -129,8 +155,9 @@ File `lean/AutoconvolutionUpper.lean` (280 608 bytes, sha256 `39ad01b2c66195d928
 Palomar packaging: every `.lean` file now carries the Lean module-system header (`module`, `public import`, `@[expose] public section`); the sha256 values quoted in §4 and §5.4 and the logs in `logs/` refer to the sources before this header change (commit `4051f01202ecbd5db3cdfda571a6ec681f910ac6`). The root `Challenge.lean`, `Solution.lean`, `comparator.json`, `formalization.yaml`, `lakefile.toml`, `lake-manifest.json` and `lean-toolchain` form the Palomar submission layout.
 ```
 README.md  REPORT.md  NOTICE  LICENSE  SHA256SUMS.txt
-lean/      Erdos840.lean  Bridge840.lean  AutoconvolutionUpper.lean  Bridge840AC.lean
-logs/      six Lean-check logs; logs/search/  branch-and-bound tree-size runs
+lean/      Erdos840.lean  Bridge840.lean  AutoconvolutionUpper.lean  Bridge840AC.lean  QuasiSidonBridge.lean
+           C1aLowerBound/Defs.lean  C1aLowerBound/Proof.lean   (P. Akhtyamov, Apache-2.0, unchanged)
+logs/      six Lean-check logs; logs/search/  branch-and-bound tree-size runs; logs/palomar-1747/  Palomar kernel runs (§5.7)
 scripts/   run_all.sh  analyze.py anneal.py constructions.py exact_s.py exact_sym.py saturation.py
            autoconv/  minmax.py bb.cpp bb_lp.py bb_lp2.py gen_cert.py mkforest.py assemble.py bridge.sh lean_parts/
 data/      analysis.txt  exact_s.json/.log  exact_sym.json/.log  constructions.log  saturation.log  anneal_N600.json

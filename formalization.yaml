@@ -9,13 +9,17 @@ project:
     for the largest c such that quasi-Sidon sets A_N ⊆ {1, …, N} with |A_N| ~ c √N exist; the
     problem remains open. Using the quasi-Sidon-constant predicate of Google DeepMind's
     formal-conjectures project, this formalization proves in Lean 4, with standard axioms only,
-    that every quasi-Sidon constant satisfies c ≤ √(100/29) = 1.85695…, and hence Pikhurko's
-    bound c ≤ (1/4 + 1/(π+2)²)^(-1/2) = 1.8639… (the statement erdos_840.variants.pikhurko of
-    formal-conjectures). The proof is an elementary, measure-free 6-bin reduction adapting the
-    Cloninger–Steinerberger autoconvolution relaxation, closed by a branch-and-bound certificate
-    checked by kernel reduction. The bound √(100/29) is not claimed as a record: published
-    autoconvolution bounds imply c ≲ 1.768 through a weak-limit argument that is not formalised
-    here.
+    that every quasi-Sidon constant satisfies c ≤ √(400/131) = 1.747408…. The proof is a finite
+    box-smoothing reduction (no weak limits) to the lower bound C1a ≥ 131/100 for Tao's
+    autoconvolution constant 1a, whose Lean proof by Pavel Akhtyamov (Apache-2.0,
+    PALOMAR-2026-11-27-000088 v2) is included unchanged. The reduction from autoconvolution bounds
+    to quasi-Sidon bounds is standard and √(400/131) = 2/√1.31 is exactly what it yields, so no new
+    mathematical idea is claimed. The weaker bounds c ≤ √(100/29) = 1.85695… and Pikhurko's
+    c ≤ (1/4 + 1/(π+2)²)^(-1/2) = 1.8639… (the statement erdos_840.variants.pikhurko of
+    formal-conjectures) keep an independent, elementary 6-bin proof adapting the
+    Cloninger–Steinerberger relaxation, closed by a branch-and-bound certificate checked by kernel
+    reduction. The result is of interest to specialists in additive combinatorics, Sidon-type
+    sets and autoconvolution inequalities.
   authors:
     - "Sean Edward Sullivan"
   license: "Apache-2.0"
@@ -37,8 +41,8 @@ sources:
     note: >-
       Pikhurko's Theorem 3 gives |A| ≤ ((1/4 + 1/(π+2)²)^(-1/2) + o(1)) √n for quasi-Sidon
       A ⊆ [n], proved via Moser's generating-function method (Theorems 2 and 8). This
-      formalization proves the same bound (and the slightly stronger √(100/29)) by a different,
-      elementary binning argument; it does not formalise Pikhurko's proof.
+      formalization proves the same bound (and the stronger √(100/29) and √(400/131)) by different
+      arguments; it does not formalise Pikhurko's proof.
     license: "unknown"
     author_endorsement: "not-contacted"
   - title: "On suprema of autoconvolutions with an application to Sidon sets"
@@ -50,11 +54,28 @@ sources:
     location: "Proceedings of the American Mathematical Society 145 (2017), 3191–3200"
     relationship: "adapts"
     note: >-
-      The certificate adapts their relaxation (bin masses, windows of bin sums, pigeonhole, and
-      a computer search over bin masses; Sections 1–2, Lemma 3) to quasi-Sidon sets in a finite,
-      measure-free form. Their constant 1.28 is not used. No originality is claimed for the
-      scheme.
+      The 6-bin certificate adapts their relaxation (bin masses, windows of bin sums, pigeonhole,
+      and a computer search over bin masses; Sections 1–2, Lemma 3) to quasi-Sidon sets in a
+      finite, measure-free form. The box-smoothing bridge in lean/QuasiSidonBridge.lean is a finite
+      version of the standard reduction from autoconvolution lower bounds C to quasi-Sidon bounds
+      c ≤ 2/√C described in their introduction. Their constant 1.28 is not used. No originality is
+      claimed for either scheme.
     license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Lower bound C1a ≥ 131/100 for the Sidon autocorrelation constant via a 9-tent + cosh(16t) Schur-complement physical-space kernel"
+    authors:
+      - "Pavel Akhtyamov"
+    id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000088&version=2"
+    type: "other"
+    location: "https://github.com/akhtyamovpavel/c1a-lower-bound-lean4 (commit bcfd228e54ad67c5ab209a35ae24dfb439bf69b5)"
+    relationship: "other"
+    note: >-
+      Input lemma. The lower bound C1a ≥ 131/100 for Tao's optimization constant 1a, in the
+      normalised form C1aLower.normalized_bound_131_div_100, is used as the analytic input of
+      lean/QuasiSidonBridge.lean. It is Akhtyamov's original result, presented as a Lean 4
+      formalization (Apache-2.0) whose files C1aLowerBound/Defs.lean and C1aLowerBound/Proof.lean
+      are included unchanged in lean/C1aLowerBound/; see also related_formalizations.
+    license: "Apache-2.0"
     author_endorsement: "not-contacted"
   - title: "Erdős Problem #840"
     contributors:
@@ -97,6 +118,16 @@ sources:
     license: "unknown"
 
 related_formalizations:
+  - id: "PALOMAR-2026-11-27-000088"
+    relationship: "builds-on"
+    note: >-
+      Version 2 of this Palomar entry (Pavel Akhtyamov, "Unconditional lower bound C1a >= 131/100
+      for Tao's Sidon autocorrelation constant", https://github.com/akhtyamovpavel/c1a-lower-bound-lean4
+      at commit bcfd228e54ad67c5ab209a35ae24dfb439bf69b5, Apache-2.0, same Lean v4.35.0-rc2 and
+      Mathlib 0653561 pins). Its files C1aLowerBound/Defs.lean and C1aLowerBound/Proof.lean are
+      included byte-for-byte, with their Apache-2.0 headers, in lean/C1aLowerBound/ (attribution in
+      NOTICE); this work adds the finite bridge lean/QuasiSidonBridge.lean, which applies
+      C1aLower.normalized_bound_131_div_100 to box step functions built from quasi-Sidon sets.
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/840.lean"
     relationship: "builds-on"
     note: >-
@@ -108,12 +139,12 @@ related_formalizations:
 status:
   scope: >-
     Proved: every quasi-Sidon constant c (in the formal-conjectures sense: sets A_N ⊆ [1, N]
-    with |A_N| ~ c √N and |A_N + A_N| ~ C(|A_N|, 2) along all N) satisfies c ≤ √(100/29), and
-    hence Pikhurko's c ≤ (1/4 + 1/(π+2)²)^(-1/2). Not proved: the value of the constant (Problem
-    #840 remains open); the weak-limit step that would transfer published autoconvolution bounds
-    (giving c ≲ 1.768). The repository also contains lean/Erdos840.lean (Erdős–Freud
-    construction; unconditional 1/√3 and a 2/√3 lower bound conditional on an explicit
-    prime-gap hypothesis), which is built but not part of the compared statements.
+    with |A_N| ~ c √N and |A_N + A_N| ~ C(|A_N|, 2) along all N) satisfies c ≤ √(400/131)
+    (via C1a ≥ 131/100), and, by an independent proof, c ≤ √(100/29) and Pikhurko's
+    c ≤ (1/4 + 1/(π+2)²)^(-1/2). Not proved: the value of the constant (Problem #840 remains
+    open). The repository also contains lean/Erdos840.lean (Erdős–Freud construction;
+    unconditional 1/√3 and a 2/√3 lower bound conditional on an explicit prime-gap hypothesis),
+    which is built but not part of the compared statements.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -132,7 +163,7 @@ automation:
       cost:
         wall_time: "not tracked"
         spend_usd: "subscription-based"
-        hardware: "local Linux machine (about 8 GB RAM for the certificate check)"
+        hardware: "local Linux machines (about 8 GB RAM for the Lean build; about 10 GB peak for con-ron)"
       prompting_notes: "n/a"
   spend_usd: "subscription-based"
   notes: >-
@@ -146,10 +177,12 @@ fidelity:
     Pikhurko states his bound for f(N), the largest quasi-Sidon subset of [1, N]; the formal
     statement (from formal-conjectures) bounds constants c attained by a sequence of quasi-Sidon
     sets with |A_N| ~ c √N for every N, which is the formal-conjectures reading of the problem.
-    The proved constant √(100/29) ≈ 1.85695 beats the explicitly published quasi-Sidon constant
-    1.8639… but is weaker than the ≈ 1.768 implied by Cloninger–Steinerberger's autoconvolution
-    bound 1.28 via an unformalised weak-limit argument; no novelty is claimed beyond an
-    elementary, self-contained, kernel-checked proof. Literature status: a full-text audit of
+    The headline constant √(400/131) ≈ 1.747408 depends on Akhtyamov's C1a ≥ 131/100, which is
+    machine-checked (and re-checked here by the Lean, NanoDa and con-ron kernels) but, as far as
+    we know, not peer-reviewed; the best published autoconvolution bounds (1.2802, Ivanisvili–Xie
+    2026; 1.292, Piterbarg–Bajaj–Vincent 2026) would give 1.7677 and 1.7596 through the same
+    reduction. The reduction itself is standard, so no novelty is claimed beyond a complete,
+    finite, kernel-checked proof of the explicit constant. Literature status: a full-text audit of
     Pikhurko, Matolcsi–Vinuesa, Cloninger–Steinerberger, White (arXiv:2210.16437) and
     Ivanisvili–Xie (arXiv:2605.05193) found no quasi-Sidon bound below 1.8639; Erdős (1981),
     Erdős–Freud (1991) and Cilleruelo–Ruzsa–Trujillo (2002) were not read directly.
@@ -167,6 +200,14 @@ review:
 alignment:
   namespace: "Erdos840"
   statements:
+    - source: "Consequence of C1a ≥ 131/100 (Akhtyamov) via the standard smoothing reduction"
+      lean: "Erdos840.quasiSidon_le_sqrt_400_131"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Finite box-smoothing inequality box_ineq and the limit argument reduction_box in
+        lean/QuasiSidonBridge.lean, applied to C1aLower.normalized_bound_131_div_100
+        (lean/C1aLowerBound/Proof.lean).
     - source: "Pikhurko (2006), Theorem 3; formal-conjectures erdos_840.variants.pikhurko"
       lean: "Erdos840.erdos_840.variants.pikhurko"
       module: "Challenge"
@@ -183,5 +224,6 @@ alignment:
         Cert 6 (29/50) in lean/AutoconvolutionUpper.lean.
 
 acknowledgements: >-
-  Mathlib4 community (Apache-2.0); Google DeepMind formal-conjectures (Apache-2.0); Thomas
+  Pavel Akhtyamov, for the Lean 4 proof of C1a ≥ 131/100 (Apache-2.0) included in
+  lean/C1aLowerBound/; Mathlib4 community (Apache-2.0); Google DeepMind formal-conjectures (Apache-2.0); Thomas
   Bloom's erdosproblems.com; Oleg Pikhurko; Alexander Cloninger and Stefan Steinerberger.

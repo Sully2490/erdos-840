@@ -1,0 +1,79 @@
+# lake comparator with Palomar's bundled NanoDa kernel (con-ron run separately, see conron.log), 2026-12-01, final sources
+# config: comparator.json with external_kernels = {nanoda: <toolchain>/bin/nanoda_bin}
+Resolving dependencies
+Building Challenge
+⚠ [2207/2208] Replayed Challenge
+warning: Challenge.lean:66:8: declaration uses `sorry`
+warning: Challenge.lean:71:8: declaration uses `sorry`
+warning: Challenge.lean:76:8: declaration uses `sorry`
+Build completed successfully (2208 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Erdos840.erdos_840.variants.pikhurko, Erdos840.quasiSidon_le_sqrt_100_29, Erdos840.quasiSidon_le_sqrt_400_131, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+⚠ [8931/8936] Replayed AutoconvolutionUpper
+warning: lean/AutoconvolutionUpper.lean:184:76: Variable name `hκ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hκ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: lean/AutoconvolutionUpper.lean:342:31: This simp argument is unused:
+  Pi.mul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Pi.div_apply, hch]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: lean/AutoconvolutionUpper.lean:571:38: This simp argument is unused:
+  List.getElem?_set
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [List.getD_eq_getElem?_getD, hji, Ne.symm hji]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: lean/AutoconvolutionUpper.lean:688:23: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+warning: lean/AutoconvolutionUpper.lean:693:23: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+warning: lean/AutoconvolutionUpper.lean:698:42: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+warning: lean/AutoconvolutionUpper.lean:702:36: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: lean/AutoconvolutionUpper.lean:715:36: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: lean/AutoconvolutionUpper.lean:716:30: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+warning: lean/AutoconvolutionUpper.lean:721:36: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: lean/AutoconvolutionUpper.lean:722:30: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+info: lean/AutoconvolutionUpper.lean:1017:0: 'Erdos840AC.pairs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/AutoconvolutionUpper.lean:1018:0: 'Erdos840AC.quasiSidon_le_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/AutoconvolutionUpper.lean:1019:0: 'Erdos840AC.chk_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/AutoconvolutionUpper.lean:1020:0: 'Erdos840AC.cert_of_forest' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/AutoconvolutionUpper.lean:1021:0: 'Erdos840AC.cert6' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/AutoconvolutionUpper.lean:1022:0: 'Erdos840AC.quasiSidon_le_sqrt_100_29' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/AutoconvolutionUpper.lean:1023:0: 'Erdos840AC.quasiSidon_le_pikhurko' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8936 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Erdos840.erdos_840.variants.pikhurko, Erdos840.quasiSidon_le_sqrt_100_29, Erdos840.quasiSidon_le_sqrt_400_131, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+comparator rc=0 490s

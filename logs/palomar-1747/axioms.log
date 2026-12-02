@@ -1,0 +1,7 @@
+# #print axioms (lake env lean on a scratch file importing Solution)
+'Erdos840.quasiSidon_le_sqrt_400_131' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos840.quasiSidon_le_sqrt_100_29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos840.erdos_840.variants.pikhurko' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuasiSidonBridge.box_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C1aLower.normalized_bound_131_div_100' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C1aLower.C1a_ge_131_div_100' depends on axioms: [propext, Classical.choice, Quot.sound]

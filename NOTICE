@@ -7,6 +7,23 @@ See the file LICENSE.
 Third-party and scholarly attributions
 --------------------------------------
 
+Included third-party code: lean/C1aLowerBound/
+  The files lean/C1aLowerBound/Defs.lean and lean/C1aLowerBound/Proof.lean
+  are Copyright 2026 Pavel Akhtyamov and are licensed under the Apache
+  License, Version 2.0 (the same licence as this repository; full text in
+  LICENSE). They are taken without modification from
+    https://github.com/akhtyamovpavel/c1a-lower-bound-lean4
+    commit bcfd228e54ad67c5ab209a35ae24dfb439bf69b5,
+  registered in the Palomar Registry as PALOMAR-2026-11-27-000088 (version 2),
+  and retain their original copyright and licence headers. They prove
+  Akhtyamov's lower bound C1a >= 131/100 for Terence Tao's optimization
+  constant 1a (the Sidon autocorrelation constant). The upstream repository
+  states that its proof development was carried out by Pavel Akhtyamov with
+  AI assistance. lean/QuasiSidonBridge.lean (by Sean Edward Sullivan) uses
+  the theorem C1aLower.normalized_bound_131_div_100 from these files to prove
+  that every quasi-Sidon constant satisfies c <= sqrt(400/131) = 1.747408...;
+  that reduction is standard and no originality is claimed for it.
+
 The mathematical problem and the notion of a quasi-Sidon set are due to
 Paul Erdős and Rina Freud (P. Erdős and R. Freud, 1991; see also the 1981
 reference cited on the problem page). The formulation used here follows
@@ -71,7 +88,9 @@ Authorship and AI-assistance disclosure
 ---------------------------------------
 
 Author and responsible maintainer: Sean Edward Sullivan (GitHub: Sully2490),
-sole author of this repository. AI tools are not authors of this work.
+sole author of this repository apart from the included third-party files in
+lean/C1aLowerBound/ (Pavel Akhtyamov, see above). AI tools are not authors of
+this work.
 
 AI assistance: AI tools (large-language-model research and coding
 assistants, used in an agent workflow) assisted with literature search,
@@ -82,9 +101,12 @@ approved the published content, and takes responsibility for it. No
 independent expert review of the mathematics has been performed.
 
 Verification: every Lean theorem listed in README.md was checked by the Lean
-kernel (Lean v4.35.0-rc2 with Mathlib 0653561, and Lean v4.33.1) with 0
+kernel (Lean v4.35.0-rc2 with Mathlib 0653561; the files predating
+lean/QuasiSidonBridge.lean also with Lean v4.33.1) with 0
 `sorry`, no new axioms, no `native_decide`/`bv_decide`, and `#print axioms`
 reporting only the standard axioms propext, Classical.choice and Quot.sound
-(see logs/). Kernel checking verifies the formal statements; their fidelity
+(see logs/). The Palomar statement file Challenge.lean was additionally checked
+against Solution.lean by the NanoDa and con-ron kernels (REPORT.md, section
+5.7). Kernel checking verifies the formal statements; their fidelity
 to the informal mathematics and the literature claims are documented, with
 caveats, in README.md and REPORT.md.
