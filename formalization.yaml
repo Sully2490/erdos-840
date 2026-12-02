@@ -1,0 +1,187 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4
+version: "v0.4"
+
+project:
+  name: "Erdős Problem #840: upper bounds for quasi-Sidon constants (Lean 4)"
+  description: >-
+    A set A ⊆ {1, …, N} is quasi-Sidon if |A + A| = (1 + o(1)) C(|A|, 2). Erdős Problem #840 asks
+    for the largest c such that quasi-Sidon sets A_N ⊆ {1, …, N} with |A_N| ~ c √N exist; the
+    problem remains open. Using the quasi-Sidon-constant predicate of Google DeepMind's
+    formal-conjectures project, this formalization proves in Lean 4, with standard axioms only,
+    that every quasi-Sidon constant satisfies c ≤ √(100/29) = 1.85695…, and hence Pikhurko's
+    bound c ≤ (1/4 + 1/(π+2)²)^(-1/2) = 1.8639… (the statement erdos_840.variants.pikhurko of
+    formal-conjectures). The proof is an elementary, measure-free 6-bin reduction adapting the
+    Cloninger–Steinerberger autoconvolution relaxation, closed by a branch-and-bound certificate
+    checked by kernel reduction. The bound √(100/29) is not claimed as a record: published
+    autoconvolution bounds imply c ≲ 1.768 through a weak-limit argument that is not formalised
+    here.
+  authors:
+    - "Sean Edward Sullivan"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Sean Edward Sullivan"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["11B13", "11B75"]
+
+sources:
+  - title: "Dense edge-magic graphs and thin additive bases"
+    authors:
+      - "Oleg Pikhurko"
+    id: "arXiv:math/0309029"
+    type: "article"
+    location: "Discrete Mathematics 306 (2006), 2097–2107, Theorem 3"
+    relationship: "independently-proves"
+    note: >-
+      Pikhurko's Theorem 3 gives |A| ≤ ((1/4 + 1/(π+2)²)^(-1/2) + o(1)) √n for quasi-Sidon
+      A ⊆ [n], proved via Moser's generating-function method (Theorems 2 and 8). This
+      formalization proves the same bound (and the slightly stronger √(100/29)) by a different,
+      elementary binning argument; it does not formalise Pikhurko's proof.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "On suprema of autoconvolutions with an application to Sidon sets"
+    authors:
+      - "Alexander Cloninger"
+      - "Stefan Steinerberger"
+    id: "arXiv:1403.7988"
+    type: "article"
+    location: "Proceedings of the American Mathematical Society 145 (2017), 3191–3200"
+    relationship: "adapts"
+    note: >-
+      The certificate adapts their relaxation (bin masses, windows of bin sums, pigeonhole, and
+      a computer search over bin masses; Sections 1–2, Lemma 3) to quasi-Sidon sets in a finite,
+      measure-free form. Their constant 1.28 is not used. No originality is claimed for the
+      scheme.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Erdős Problem #840"
+    contributors:
+      - name: "Thomas Bloom"
+        role: "erdosproblems.com editor"
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+      - name: "Rina Freud"
+        role: "problem-proposer"
+    id: "https://www.erdosproblems.com/840"
+    type: "web post"
+    location: "https://www.erdosproblems.com/840"
+    relationship: "background"
+    note: >-
+      Problem statement and literature summary. Original references: P. Erdős, Lecture Notes in
+      Math. 899 (1981), 171–182; P. Erdős and R. Freud, "On sums of a Sidon-sequence",
+      J. Number Theory 38 (1991), 196–205 (neither read directly for this formalization).
+    license: "unknown"
+  - title: "Improved bounds on the supremum of autoconvolutions"
+    authors:
+      - "Máté Matolcsi"
+      - "Carlos Vinuesa"
+    id: "arXiv:0907.1379"
+    type: "article"
+    location: "J. Math. Anal. Appl. 372 (2010), 439–447"
+    relationship: "background"
+    note: "Autoconvolution lower bound 1.2748 (Theorem 3.2); context only."
+    license: "unknown"
+  - title: "Upper and lower bounds for finite B_h[g] sequences"
+    authors:
+      - "Javier Cilleruelo"
+      - "Imre Ruzsa"
+      - "Carlos Trujillo"
+    type: "article"
+    location: "J. Number Theory 97 (2002), 26–34"
+    relationship: "background"
+    note: >-
+      Autoconvolution lower bound 1.151 as tabulated by Cloninger–Steinerberger; numerically
+      equal to 1 + 4/(π+2)². Not read directly.
+    license: "unknown"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/840.lean"
+    relationship: "builds-on"
+    note: >-
+      The definition IsQuasiSidonConstant and the type of erdos_840.variants.pikhurko are
+      copied verbatim (Apache-2.0). In formal-conjectures that theorem is stated with sorry;
+      lean/Bridge840AC.lean (not built by this Lake project; it imports formal-conjectures)
+      checks that the upstream statement has exactly the proved type.
+
+status:
+  scope: >-
+    Proved: every quasi-Sidon constant c (in the formal-conjectures sense: sets A_N ⊆ [1, N]
+    with |A_N| ~ c √N and |A_N + A_N| ~ C(|A_N|, 2) along all N) satisfies c ≤ √(100/29), and
+    hence Pikhurko's c ≤ (1/4 + 1/(π+2)²)^(-1/2). Not proved: the value of the constant (Problem
+    #840 remains open); the weak-limit step that would transfer published autoconvolution bounds
+    (giving c ≲ 1.768). The repository also contains lean/Erdos840.lean (Erdős–Freud
+    construction; unconditional 1/√3 and a 2/√3 lower bound conditional on an explicit
+    prime-gap hypothesis), which is built but not part of the compared statements.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: []
+      framework: "AI agent workflow (large-language-model research and coding assistants)"
+      tool_setup: >-
+        AI-assisted: AI agents assisted with literature search, drafting Lean 4 proofs and the
+        Python/C++ certificate pipeline, and drafting documentation, under the direction of the
+        author. Exact model versions were not recorded. Lean 4 kernel checking
+        (v4.35.0-rc2 with Mathlib 0653561, and v4.33.1) and exact-arithmetic certificate
+        re-checking were used to verify all formal results.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "local Linux machine (about 8 GB RAM for the certificate check)"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based"
+  notes: >-
+    Sean Edward Sullivan is the sole author and responsible maintainer; AI tools are not
+    authors. AI agents produced drafts of proofs, scripts and text; the author directed the work,
+    reviewed and approved the published content, and takes responsibility for it. All Lean
+    theorems are kernel-checked with 0 sorry and only propext, Classical.choice and Quot.sound.
+
+fidelity:
+  divergences: >-
+    Pikhurko states his bound for f(N), the largest quasi-Sidon subset of [1, N]; the formal
+    statement (from formal-conjectures) bounds constants c attained by a sequence of quasi-Sidon
+    sets with |A_N| ~ c √N for every N, which is the formal-conjectures reading of the problem.
+    The proved constant √(100/29) ≈ 1.85695 beats the explicitly published quasi-Sidon constant
+    1.8639… but is weaker than the ≈ 1.768 implied by Cloninger–Steinerberger's autoconvolution
+    bound 1.28 via an unformalised weak-limit argument; no novelty is claimed beyond an
+    elementary, self-contained, kernel-checked proof. Literature status: a full-text audit of
+    Pikhurko, Matolcsi–Vinuesa, Cloninger–Steinerberger, White (arXiv:2210.16437) and
+    Ivanisvili–Xie (arXiv:2605.05193) found no quasi-Sidon bound below 1.8639; Erdős (1981),
+    Erdős–Freud (1991) and Cilleruelo–Ruzsa–Trujillo (2002) were not read directly.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Statement audit: IsQuasiSidonConstant is a verbatim copy of the formal-conjectures
+    definition, and lean/Bridge840AC.lean checks by rfl that the upstream
+    erdos_840.variants.pikhurko has exactly the proved type. Literature audit by the author with
+    AI assistance (see README.md and REPORT.md). No independent expert or peer review has been
+    performed.
+
+alignment:
+  namespace: "Erdos840"
+  statements:
+    - source: "Pikhurko (2006), Theorem 3; formal-conjectures erdos_840.variants.pikhurko"
+      lean: "Erdos840.erdos_840.variants.pikhurko"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Same type as the formal-conjectures statement. Proved as a corollary of
+        Erdos840.quasiSidon_le_sqrt_100_29, using π > 3.
+    - source: "Strengthening of Pikhurko (2006), Theorem 3 (not stated in the literature)"
+      lean: "Erdos840.quasiSidon_le_sqrt_100_29"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Finite 6-bin reduction (quasiSidon_le_of_cert) plus the kernel-checked certificate
+        Cert 6 (29/50) in lean/AutoconvolutionUpper.lean.
+
+acknowledgements: >-
+  Mathlib4 community (Apache-2.0); Google DeepMind formal-conjectures (Apache-2.0); Thomas
+  Bloom's erdosproblems.com; Oleg Pikhurko; Alexander Cloninger and Stefan Steinerberger.

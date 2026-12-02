@@ -126,6 +126,7 @@ File `lean/AutoconvolutionUpper.lean` (280 608 bytes, sha256 `39ad01b2c66195d928
 6. Computation: settle `k = 8`, `n = 27…33`, extend exact `s(k,n)` with a stronger model, and test multi-centre templates `A = ∪ (c_j ± S_j)` with `S_j` subsets of one Bose set, measuring `κ` at `q ~ 10³`.
 
 ## 8. Files and reproduction
+Palomar packaging: every `.lean` file now carries the Lean module-system header (`module`, `public import`, `@[expose] public section`); the sha256 values quoted in §4 and §5.4 and the logs in `logs/` refer to the sources before this header change (commit `4051f01202ecbd5db3cdfda571a6ec681f910ac6`). The root `Challenge.lean`, `Solution.lean`, `comparator.json`, `formalization.yaml`, `lakefile.toml`, `lake-manifest.json` and `lean-toolchain` form the Palomar submission layout.
 ```
 README.md  REPORT.md  NOTICE  LICENSE  SHA256SUMS.txt
 lean/      Erdos840.lean  Bridge840.lean  AutoconvolutionUpper.lean  Bridge840AC.lean

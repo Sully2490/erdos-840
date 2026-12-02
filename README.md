@@ -34,7 +34,8 @@ Details:
 - **Upper bound.** Split \([1,N]\) into \(M=6\) bins. Window sums of bin masses must be at least \(\kappa\) for some window, for every probability vector (`Cert 6 (29/50)`), while any quasi-Sidon set forces them to be at most \(2/c^2+o(1)\). Hence \(c\le\sqrt{2/\kappa}=\sqrt{100/29}\). The certificate is a branch-and-bound tree over the simplex, checked by `decide +kernel` in exact integer arithmetic. `scripts/autoconv/` regenerates `lean/AutoconvolutionUpper.lean` **byte-for-byte** from the generator and the hand-written parts.
 - **Time.** The check takes about 7 minutes, not seconds: about 360 s is kernel time for the 42 sub-box theorems. This is stated honestly in `REPORT.md`.
 - **Lower bound.** `2/√3` is *conditional* on `PrimeGapHyp := ∀ δ>0, ∀ᶠ x, ∃ p prime, x<p≤(1+δ)x`, a consequence of the prime number theorem that the pinned Mathlib does not contain. Unconditionally the file proves `1/√3`.
-- **Namespaces.** `Erdos840.lean` uses the Lean namespace `Erdos840Sprint`, and the Lean files keep their original development comments. They were left unchanged so that the committed checker logs and checksums match the sources byte-for-byte.
+- **Namespaces.** `Erdos840.lean` uses the Lean namespace `Erdos840Sprint`, and the Lean files keep their original development comments. Apart from the module-system header described below, they are unchanged from the sources that produced the committed checker logs.
+- **Palomar packaging.** The repository root is a Lake project (`lakefile.toml`, `lake-manifest.json`, `lean-toolchain` = Lean v4.35.0-rc2 with Mathlib `0653561`). `Challenge.lean` restates `IsQuasiSidonConstant` and the two upper bounds using Mathlib only; `Solution.lean` proves them from `lean/AutoconvolutionUpper.lean`; `comparator.json` and `formalization.yaml` are the Palomar configuration and metadata. Every `.lean` file uses the Lean module system (`module`, `public import`, `@[expose] public section`); the logs in `logs/` were produced before this header change.
 
 ## Computational results
 
@@ -92,6 +93,11 @@ REPORT.md          full record of statements, commands, timings, and checks
 LICENSE            Apache License 2.0
 NOTICE             copyright and third-party attributions
 SHA256SUMS.txt     SHA-256 checksums of all other committed files
+Challenge.lean     Palomar statement file (Mathlib imports only)
+Solution.lean      Palomar solution file (proofs from lean/AutoconvolutionUpper.lean)
+comparator.json    Palomar/Comparator configuration
+formalization.yaml Palomar metadata (formalization.yaml v0.4)
+lakefile.toml, lake-manifest.json, lean-toolchain   Lake project (Lean v4.35.0-rc2, Mathlib 0653561)
 lean/              Lean 4 developments listed above
 logs/              kernel-check logs; logs/search/ holds the branch-and-bound tree-size runs
 scripts/           reproduction scripts; autoconv/ holds the certificate generator and Lean source parts

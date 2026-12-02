@@ -1,6 +1,10 @@
-import Mathlib
-import FormalConjectures.ErdosProblems.«840»
-import Erdos840
+module
+
+public import Mathlib
+public import FormalConjectures.ErdosProblems.«840»
+public import Erdos840
+
+@[expose] public section
 
 /-! Faithfulness bridge: our `IsQuasiSidonConstant` is *definitionally* the upstream
 `Erdos840.IsQuasiSidonConstant`, so our theorems transfer verbatim. -/

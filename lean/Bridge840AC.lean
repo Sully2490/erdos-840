@@ -1,6 +1,10 @@
-import Mathlib
-import FormalConjectures.ErdosProblems.«840»
-import AutoconvolutionUpper
+module
+
+public import Mathlib
+public import FormalConjectures.ErdosProblems.«840»
+public import AutoconvolutionUpper
+
+@[expose] public section
 
 /-! Faithfulness bridge for Sprint 2: `Erdos840AC.IsQuasiSidonConstant` is definitionally the upstream
 `Erdos840.IsQuasiSidonConstant`, so the unconditional bound transfers verbatim, and it has *exactly the type*

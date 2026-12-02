@@ -18,7 +18,11 @@ lower bounds `‖f*f‖_∞ ≥ 2κ (∫f)²` (Cloninger–Steinerberger style w
 coordinate at its midpoint, leaves carry an integer mixture `λ` of windows and are verified by exact integer
 arithmetic (McCormick underestimator `a_i a_j ≥ l_i a_j + l_j a_i - l_i l_j` plus an LP-dual multiplier for `Σ a = 1`).
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 open Finset Filter Asymptotics
 open scoped Finset Pointwise

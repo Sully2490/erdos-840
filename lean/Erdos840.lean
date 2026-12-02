@@ -19,7 +19,11 @@ Contents
                                             assuming only `PrimeGapHyp` (primes in `(x,(1+δ)x]`, a PNT consequence
                                             that is not in the pinned Mathlib).
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 open Finset Filter Asymptotics
 open scoped Finset Pointwise

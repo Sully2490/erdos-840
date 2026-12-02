@@ -1,0 +1,24 @@
+name = "Erdos840"
+version = "0.1.0"
+defaultTargets = ["Erdos840Proofs", "Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.35.0-rc2"
+
+# Proof development: lean/AutoconvolutionUpper.lean (upper bound) and lean/Erdos840.lean
+# (Erdős–Freud lower-bound construction). lean/Bridge840*.lean import formal-conjectures and are
+# not built by this project (see scripts/autoconv/bridge.sh).
+[[lean_lib]]
+name = "Erdos840Proofs"
+srcDir = "lean"
+roots = ["AutoconvolutionUpper", "Erdos840"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
