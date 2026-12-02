@@ -1,0 +1,28 @@
+# Palomar mechanical preflight (advisory; not a registry submission).
+# Calls Palomar's complete reusable verifier pinned to a full PalomarSubmission commit, as
+# required by https://submit.palomar-registry.org/llms.txt and the PalomarSubmission README.
+# Runs on pushes to the palomar-1747 branch or by manual dispatch.
+# authorization_relationship is one of Palomar's fixed values; "I am a responsible author or maintainer"
+# applies to this repository's original files only. Submitted with attribution to Akhtyamov's prior
+# results (lean/C1aLowerBound/, unmodified, Apache-2.0); no rights over them are claimed.
+name: Palomar preflight
+
+on:
+  push:
+    branches: [palomar-1747]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@351a8fde2398f75215fc3e4ada37061d0ef4f151
+    with:
+      repository: Sully2490/erdos-840
+      commit: ${{ github.sha }}
+      pipeline_commit: 351a8fde2398f75215fc3e4ada37061d0ef4f151
+      request_id: preflight840
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'

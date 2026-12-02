@@ -24,7 +24,14 @@ project:
     independent formal proof of Pikhurko's bound and of √(100/29) that uses no autoconvolution
     constant; and (3) acceptance of the compared theorems by the Lean, NanoDa and con-ron kernels.
     The result is of interest to specialists in additive combinatorics, Sidon-type sets and
-    autoconvolution inequalities.
+    autoconvolution inequalities. Submitted with attribution to Akhtyamov's prior results: the
+    submitter claims no rights over, and no authorship of, lean/C1aLowerBound/, and the Palomar
+    authorization relationship given for this submission covers only the original files of this
+    repository. Open question: T. S. Tomar's unverified preprint claiming C1a ≥ 1.337
+    (Hexagon 2611.00395v1, Zenodo DOI 10.5281/zenodo.23715655) is not used here, because it has no
+    peer review and is not on arXiv, it is not on Palomar or Tao's optimizationproblems
+    leaderboard, the Lean axiom report is not in the published package, and no named external
+    auditor has checked its 89-million-leaf certificate.
   authors:
     - "Sean Edward Sullivan"
   license: "Apache-2.0"
