@@ -1,20 +1,37 @@
 name = "Erdos840"
 version = "0.1.0"
-defaultTargets = ["Erdos840Proofs", "Challenge", "Solution"]
+defaultTargets = ["QuasiSidon1747", "AutoconvolutionCert", "Erdos840Lower", "Challenge", "Solution"]
 
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
 rev = "v4.35.0-rc2"
 
-# Proof development: lean/QuasiSidonBridge.lean (upper bound √(400/131), using P. Akhtyamov's
-# lean/C1aLowerBound/, Apache-2.0), lean/AutoconvolutionUpper.lean (upper bound √(100/29)) and lean/Erdos840.lean
-# (Erdős–Freud lower-bound construction). lean/Bridge840*.lean import formal-conjectures and are
-# not built by this project (see scripts/autoconv/bridge.sh).
+# Proof development, split into independent Lake targets so that iterating on the
+# √(400/131) proof never rebuilds the 6-bin certificate:
+#   * QuasiSidon1747      — lean/QuasiSidonBridge.lean (upper bound √(400/131)) and P. Akhtyamov's
+#                           lean/C1aLowerBound/ (Apache-2.0). Fast iteration target:
+#                           `lake build QuasiSidon1747`.
+#   * AutoconvolutionCert — lean/AutoconvolutionUpper.lean (upper bounds √(100/29) and Pikhurko's
+#                           constant via the 7,252-leaf 6-bin certificate; slow, rarely changes).
+#   * Erdos840Lower       — lean/Erdos840.lean (Erdős–Freud lower-bound construction).
+# `Solution` imports QuasiSidonBridge and AutoconvolutionUpper, so `lake build` / `lake comparator`
+# still build and check everything. lean/Bridge840*.lean import formal-conjectures and are not
+# built by this project (see scripts/autoconv/bridge.sh).
 [[lean_lib]]
-name = "Erdos840Proofs"
+name = "QuasiSidon1747"
 srcDir = "lean"
-roots = ["AutoconvolutionUpper", "Erdos840", "C1aLowerBound.Defs", "C1aLowerBound.Proof", "QuasiSidonBridge"]
+roots = ["C1aLowerBound.Defs", "C1aLowerBound.Proof", "QuasiSidonBridge"]
+
+[[lean_lib]]
+name = "AutoconvolutionCert"
+srcDir = "lean"
+roots = ["AutoconvolutionUpper"]
+
+[[lean_lib]]
+name = "Erdos840Lower"
+srcDir = "lean"
+roots = ["Erdos840"]
 
 [[lean_lib]]
 name = "Challenge"
