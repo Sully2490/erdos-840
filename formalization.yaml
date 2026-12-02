@@ -31,7 +31,7 @@ sources:
     authors:
       - "Oleg Pikhurko"
     id: "arXiv:math/0309029"
-    type: "article"
+    type: "paper"
     location: "Discrete Mathematics 306 (2006), 2097–2107, Theorem 3"
     relationship: "independently-proves"
     note: >-
@@ -46,7 +46,7 @@ sources:
       - "Alexander Cloninger"
       - "Stefan Steinerberger"
     id: "arXiv:1403.7988"
-    type: "article"
+    type: "paper"
     location: "Proceedings of the American Mathematical Society 145 (2017), 3191–3200"
     relationship: "adapts"
     note: >-
@@ -65,7 +65,7 @@ sources:
       - name: "Rina Freud"
         role: "problem-proposer"
     id: "https://www.erdosproblems.com/840"
-    type: "web post"
+    type: "web discussion"
     location: "https://www.erdosproblems.com/840"
     relationship: "background"
     note: >-
@@ -78,7 +78,7 @@ sources:
       - "Máté Matolcsi"
       - "Carlos Vinuesa"
     id: "arXiv:0907.1379"
-    type: "article"
+    type: "paper"
     location: "J. Math. Anal. Appl. 372 (2010), 439–447"
     relationship: "background"
     note: "Autoconvolution lower bound 1.2748 (Theorem 3.2); context only."
@@ -88,7 +88,7 @@ sources:
       - "Javier Cilleruelo"
       - "Imre Ruzsa"
       - "Carlos Trujillo"
-    type: "article"
+    type: "paper"
     location: "J. Number Theory 97 (2002), 26–34"
     relationship: "background"
     note: >-
